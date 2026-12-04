@@ -116,7 +116,7 @@ const drafts: Draft[] = [
     ],
   },
   {
-    slug: 'ember-and-ash', name: 'Ember & Ash', url: 'https://ember-and-ash-eight.vercel.app', color: 'var(--org)',
+    slug: 'ember-and-ash', name: 'Ember & Ash', url: 'https://ember-and-ash.joshuasol.workers.dev', color: 'var(--org)',
     line: 'A specialty coffee roaster. Every coffee is sold with its roast curve.',
     tag: 'SHOP', stack: 'Astro',
     headline: 'Coffee sold with the curve it was roasted on.',
