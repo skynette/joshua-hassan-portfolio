@@ -20,25 +20,25 @@ const year = new Date().getFullYear();
 
 const projects = [
   {
-    name: 'Tender', host: 'tender.joshuasol.com', color: 'var(--mus)', img: tender,
+    slug: 'tender', name: 'Tender', host: 'tender.joshuasol.com', color: 'var(--mus)', img: tender,
     desc: 'Turn a client brief into a scoped quote, with line items, a timeline, exclusions and a client-ready PDF.',
     short: 'Turn a client brief into a scoped quote, with line items, a timeline and a client-ready PDF.',
     tags: ['BRIEF → SCOPE → QUOTE', 'LINE ITEMS, TIMELINE, EXCLUSIONS', 'CLIENT-READY PDF'], cta: 'Explore Tender',
   },
   {
-    name: 'Quiz Rally', host: 'quiz-rally.joshuasol.com', color: 'var(--cyan)', img: quiz,
+    slug: 'quiz-rally', name: 'Quiz Rally', host: 'quiz-rally.joshuasol.com', color: 'var(--cyan)', img: quiz,
     desc: 'A live team trivia race for friends. Pick a lane, answer fast, pull together.',
     short: 'A live team trivia race for friends. Pick a lane, answer fast, pull together.',
     tags: ['REAL-TIME WEBSOCKETS', 'CLOUDFLARE DURABLE OBJECTS', '1,500 QUESTIONS'], cta: 'Play Quiz Rally',
   },
   {
-    name: 'Trimfile', host: 'trimfile.joshuasol.com', color: 'var(--pink)', img: trimfile,
+    slug: 'trimfile', name: 'Trimfile', host: 'trimfile.joshuasol.com', color: 'var(--pink)', img: trimfile,
     desc: 'Get your PDF under the upload limit. Your file never leaves your device.',
     short: 'Get your PDF under the upload limit. Your file never leaves your device.',
     tags: ['PDF COMPRESSION', 'IN YOUR BROWSER'], cta: 'Try Trimfile',
   },
   {
-    name: 'Layerbase', host: 'layerbase.joshuasol.com', color: 'var(--org)', img: layerbase,
+    slug: 'layerbase', name: 'Layerbase', host: 'layerbase.joshuasol.com', color: 'var(--org)', img: layerbase,
     desc: 'A home for your design system. Edit tokens and components visually, review every change, and sync it to your code.',
     short: 'A home for your design system. Edit tokens and components visually, review every change, sync it to your code.',
     tags: ['DESIGN TOKENS + COMPONENTS', 'BRANCH AND REVIEW', 'SYNCS TO CODE AND AI AGENTS'], cta: 'Explore Layerbase',
@@ -120,11 +120,12 @@ const shotSizes = '(max-width: 900px) 100vw, 60vw';
   <div class="sticky wrap">
    <div class="head"><div><div class="mono k" id="work-k">Selected work, 01 of {pad(N)}</div><h2 id="work-h">Built. Live. Worth a look.</h2></div><p>A few things I've built. Open them and try them.</p></div>
    <div class="feature">
-    <div class="shot" id="shot"><div class="shot-in" id="shotIn">
+    <div class="shot" id="shot"><div class="shot-in" id="shotIn" style={`view-transition-name:shot-${projects[0].slug}`}>
      <div class="bar" id="shotBar"><span id="shotUrl">{projects[0].host}</span><span id="shotNum">01 / {pad(N)}</span></div>
      <div class="imgs">
       {projects.map((p, i) => <Image class={i === 0 ? 'on' : ''} src={p.img} alt={`${p.name} home screen`} widths={[960, 1440]} sizes={shotSizes} />)}
       <div class="wipe" id="wipe"></div>
+      <a class="shot-link" id="shotLink" href={`/work/${projects[0].slug}`} tabindex="-1" aria-hidden="true"></a>
      </div>
     </div></div>
     <div class="side" id="side">
@@ -133,7 +134,7 @@ const shotSizes = '(max-width: 900px) 100vw, 60vw';
        <div class={i === 0 ? 'proj on' : 'proj'}>
         <span class="mono">{pad(i + 1)} / {pad(N)}</span><h3>{p.name}</h3><p>{p.desc}</p>
         <div class="tags">{p.tags.map((t) => <div>{t}</div>)}</div>
-        <a class="btn pri" href={`https://${p.host}`} tabindex={i === 0 ? undefined : -1}>{p.cta} ↗</a>
+        <div class="acts"><a class="btn pri" href={`https://${p.host}`} tabindex={i === 0 ? undefined : -1}>{p.cta} ↗</a><a class="btn" href={`/work/${p.slug}`} tabindex={i === 0 ? undefined : -1}>Project details</a></div>
        </div>
       ))}
      </div>
@@ -149,8 +150,8 @@ const shotSizes = '(max-width: 900px) 100vw, 60vw';
   <div class="head"><div><div class="mono k">Selected work</div><h2>Built. Live. Worth a look.</h2></div></div>
   {projects.map((p) => (
    <div>
-    <div class="w"><div class="wb" style={`background:${p.color}`}>{p.host}</div><Image src={p.img} alt={`${p.name} home screen`} widths={[480, 960]} sizes="100vw" /></div>
-    <h3>{p.name}</h3><p>{p.short}</p><a class="btn pri" href={`https://${p.host}`}>{p.cta}</a>
+    <div class="w" style={`view-transition-name:shot-${p.slug}`}><div class="wb" style={`background:${p.color}`}>{p.host}</div><Image src={p.img} alt={`${p.name} home screen`} widths={[480, 960]} sizes="100vw" /></div>
+    <h3>{p.name}</h3><p>{p.short}</p><div class="acts"><a class="btn pri" href={`https://${p.host}`}>{p.cta}</a><a class="btn" href={`/work/${p.slug}`}>Project details</a></div>
    </div>
   ))}
   <a class="btn" href="/work">See all my work</a>

@@ -66,6 +66,8 @@ h2{font-weight:700;font-size:64px;letter-spacing:-.047em;line-height:1}
 .proj h3{font-size:48px;letter-spacing:-.035em;margin:10px 0 16px}
 .proj p{font-size:19px;line-height:1.45;margin-bottom:18px}
 .tags{display:grid;gap:8px;margin-bottom:24px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.shot-link{position:absolute;inset:0;z-index:2;cursor:pointer}
 .tags div{display:flex;gap:8px;align-items:center;font:12px var(--mono)}.tags div::before{content:"";width:7px;height:7px;background:var(--ink)}
 .list a{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600;font-size:18px;transition:padding .3s}
 .list a i{width:14px;height:14px;background:var(--c);flex:none;transition:transform .3s}

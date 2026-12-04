@@ -200,6 +200,8 @@ const meta = plinks.map((a, i) => ({
   color: a.style.getPropertyValue('--c'),
 }));
 const wipe = $('#wipe');
+const shotLink = $<HTMLAnchorElement>('#shotLink');
+const details = projs.map((p) => p.querySelector<HTMLAnchorElement>('a[href^="/work/"]')?.getAttribute('href') ?? '/work');
 let scene = 0;
 function setScene(i: number) {
   if (i === scene) return;
@@ -207,10 +209,12 @@ function setScene(i: number) {
   imgs.forEach((m, k) => m.classList.toggle('on', k === i));
   projs.forEach((p, k) => {
     p.classList.toggle('on', k === i);
-    const a = p.querySelector('a');
-    if (a) a.tabIndex = k === i ? 0 : -1;
+    p.querySelectorAll('a').forEach((a) => (a.tabIndex = k === i ? 0 : -1));
   });
   plinks.forEach((a, k) => a.classList.toggle('on', k === i));
+  // Name the window after the project on show, so opening its page grows this window into the page's big shot.
+  shotIn.style.viewTransitionName = `shot-${details[i].split('/').pop()}`;
+  shotLink.href = details[i];
   $('#shotBar').style.background = meta[i].color;
   $('#shotUrl').textContent = meta[i].host;
   $('#shotNum').textContent = `${pad(i + 1)} / ${pad(N)}`;
