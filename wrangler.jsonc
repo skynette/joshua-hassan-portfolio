@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "joshuasol",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // The Worker runs first so it can redirect www to the apex and handle /api/contact;
+  // everything else is passed straight to the static build.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  // Contact enquiries go to a verified Email Routing address, kept in the CONTACT_TO secret.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["site@joshuasol.com"] }],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "routes": [
+    { "pattern": "joshuasol.com", "custom_domain": true },
+    { "pattern": "www.joshuasol.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

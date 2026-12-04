@@ -1,0 +1,247 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/site.css';
+import { Image } from 'astro:assets';
+import tender from '../assets/shots/tender.png';
+import quiz from '../assets/shots/quiz-rally.png';
+import trimfile from '../assets/shots/trimfile.png';
+import layerbase from '../assets/shots/layerbase.png';
+
+const SITE = 'https://joshuasol.com';
+const title = 'Joshua Hassan, software engineer';
+const description =
+  "Full-stack and web3 engineer. I build shops, websites, bots and web apps for people anywhere in the world. Tell me what you're building.";
+const DEVTO = 'https://dev.to/joshthecodingaddict';
+const GITHUB = 'https://github.com/skynette';
+const LINKEDIN = 'https://www.linkedin.com/in/joshua-hassan-01b443179/';
+const X = 'https://x.com/cut3josh';
+const year = new Date().getFullYear();
+
+const projects = [
+  {
+    name: 'Tender', host: 'tender.joshuasol.com', color: 'var(--mus)', img: tender,
+    desc: 'Turn a client brief into a scoped quote, with line items, a timeline, exclusions and a client-ready PDF.',
+    short: 'Turn a client brief into a scoped quote, with line items, a timeline and a client-ready PDF.',
+    tags: ['BRIEF → SCOPE → QUOTE', 'LINE ITEMS, TIMELINE, EXCLUSIONS', 'CLIENT-READY PDF'], cta: 'Explore Tender',
+  },
+  {
+    name: 'Quiz Rally', host: 'quiz-rally.joshuasol.com', color: 'var(--cyan)', img: quiz,
+    desc: 'A live team trivia race for friends. Pick a lane, answer fast, pull together.',
+    short: 'A live team trivia race for friends. Pick a lane, answer fast, pull together.',
+    tags: ['REAL-TIME WEBSOCKETS', 'CLOUDFLARE DURABLE OBJECTS', '1,500 QUESTIONS'], cta: 'Play Quiz Rally',
+  },
+  {
+    name: 'Trimfile', host: 'trimfile.joshuasol.com', color: 'var(--pink)', img: trimfile,
+    desc: 'Get your PDF under the upload limit. Your file never leaves your device.',
+    short: 'Get your PDF under the upload limit. Your file never leaves your device.',
+    tags: ['PDF COMPRESSION', 'IN YOUR BROWSER'], cta: 'Try Trimfile',
+  },
+  {
+    name: 'Layerbase', host: 'layerbase.joshuasol.com', color: 'var(--org)', img: layerbase,
+    desc: 'A home for your design system. Edit tokens and components visually, review every change, and sync it to your code.',
+    short: 'A home for your design system. Edit tokens and components visually, review every change, sync it to your code.',
+    tags: ['DESIGN TOKENS + COMPONENTS', 'BRANCH AND REVIEW', 'SYNCS TO CODE AND AI AGENTS'], cta: 'Explore Layerbase',
+  },
+];
+const N = projects.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const experience = [
+  { co: 'Stablezact', sub: 'Formerly Coinley', role: 'Software Engineer', where: 'REMOTE', when: 'NOW' },
+  { co: 'Synquanta ↗', href: 'https://synquanta.com', role: 'Co-founder', where: 'REMOTE', when: 'DEC 2025 – PRESENT' },
+  { co: 'Shortlet Lagos', role: 'Blockchain Developer', where: 'REMOTE', when: 'MAR 2024 – SEP 2025' },
+  { co: 'Budescode Academy', role: 'Full-Stack Developer', where: 'REMOTE', when: 'SEP 2023 – FEB 2024' },
+  { co: 'Accuvend', role: 'Front-End Developer', where: 'LAGOS', when: 'OCT – NOV 2023' },
+  { co: 'Spire Edge Realty', role: 'Full-Stack Developer', where: 'LAGOS', when: 'AUG – DEC 2020' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Joshua Hassan',
+  url: SITE,
+  jobTitle: 'Software engineer',
+  sameAs: [GITHUB, LINKEDIN, X, DEVTO],
+};
+const shotSizes = '(max-width: 900px) 100vw, 60vw';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={`${SITE}/`}>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content={`${SITE}/`}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={`${SITE}/og.png`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cut3josh">
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="strip wrap">
+ <strong style="font-weight:600;font-size:15px">Joshua Hassan</strong>
+ <nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+ <span class="mono clock" id="clock">Digital nomad / Working worldwide</span>
+</header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+ <div class="copy">
+  <div>
+   <span class="mono rise">Software engineer, working worldwide</span>
+   <h1><span class="line"><span>Have an idea?</span></span><span class="line"><span>Let's build it.</span></span></h1>
+   <p class="rise">I'm Joshua, a full-stack and web3 engineer. I build shops, websites, bots and web apps for people anywhere in the world.</p>
+   <div class="ctas rise"><a class="btn pri" href="#contact">Tell me what you're building</a><a class="btn" href="#work">Explore selected work</a></div>
+  </div>
+  <a class="mono rise" href="https://synquanta.com" style="text-decoration:none">Also: co-founder, Synquanta ↗</a>
+ </div>
+ <div class="board" id="board" role="group" aria-label="Project windows you can rearrange">
+  <div class="hud"><span class="hud-t">YOUR IDEA. MOVE THINGS AROUND.</span> <span class="chip">DRAG ANY WINDOW</span><span class="ctl"><button class="dark" id="shuffle" type="button">Rearrange</button><button id="reset" type="button">Reset</button></span></div>
+  <div class="win" id="heroMain" data-home="6,13,56"><div class="bar" style="background:var(--mus)">tender.joshuasol.com</div><Image src={tender} alt="Tender home screen" widths={[480, 960]} sizes="40vw" loading="eager" fetchpriority="high" /><div class="call" style="left:100%;top:46%"><b></b><span>BRIEF → QUOTE</span></div></div>
+  <div class="win" data-home="40,47,52"><div class="bar" style="background:var(--pink)">trimfile.joshuasol.com</div><Image src={trimfile} alt="Trimfile home screen" widths={[480, 960]} sizes="40vw" loading="eager" /><div class="call" style="right:30%;top:100%;flex-direction:column;align-items:flex-start"><b style="width:1.5px;height:26px;transform-origin:top"></b><span>RUNS IN YOUR BROWSER</span></div></div>
+  <div class="win" data-home="4,64,32"><div class="bar" style="background:var(--cyan)">quiz-rally.joshuasol.com</div><Image src={quiz} alt="Quiz Rally home screen" widths={[480, 960]} sizes="25vw" loading="eager" /></div>
+ </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+ <div class="track">
+  <div class="sticky wrap">
+   <div class="head"><div><div class="mono k" id="work-k">Selected work, 01 of {pad(N)}</div><h2 id="work-h">Built. Live. Worth a look.</h2></div><p>A few things I've built. Open them and try them.</p></div>
+   <div class="feature">
+    <div class="shot" id="shot"><div class="shot-in" id="shotIn">
+     <div class="bar" id="shotBar"><span id="shotUrl">{projects[0].host}</span><span id="shotNum">01 / {pad(N)}</span></div>
+     <div class="imgs">
+      {projects.map((p, i) => <Image class={i === 0 ? 'on' : ''} src={p.img} alt={`${p.name} home screen`} widths={[960, 1440]} sizes={shotSizes} />)}
+      <div class="wipe" id="wipe"></div>
+     </div>
+    </div></div>
+    <div class="side" id="side">
+     <div class="projs">
+      {projects.map((p, i) => (
+       <div class={i === 0 ? 'proj on' : 'proj'}>
+        <span class="mono">{pad(i + 1)} / {pad(N)}</span><h3>{p.name}</h3><p>{p.desc}</p>
+        <div class="tags">{p.tags.map((t) => <div>{t}</div>)}</div>
+        <a class="btn pri" href={`https://${p.host}`} tabindex={i === 0 ? undefined : -1}>{p.cta} ↗</a>
+       </div>
+      ))}
+     </div>
+     <div class="list" id="plist">
+      {projects.map((p, i) => <a href="#work" data-i={i} class={i === 0 ? 'on' : undefined} style={`--c:${p.color}`}><i></i>{p.name}<span class="mono">{pad(i + 1)}</span></a>)}
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="work-mobile">
+  <div class="head"><div><div class="mono k">Selected work</div><h2>Built. Live. Worth a look.</h2></div></div>
+  {projects.map((p) => (
+   <div>
+    <div class="w"><div class="wb" style={`background:${p.color}`}>{p.host}</div><Image src={p.img} alt={`${p.name} home screen`} widths={[480, 960]} sizes="100vw" /></div>
+    <h3>{p.name}</h3><p>{p.short}</p><a class="btn pri" href={`https://${p.host}`}>{p.cta}</a>
+   </div>
+  ))}
+ </div>
+</section>
+
+<section id="numbers" aria-labelledby="numbers-h">
+ <div class="head"><div><div class="mono k">Output, 2020 to now</div><h2 id="numbers-h">Shipping, in numbers.</h2></div></div>
+ <div class="cells">
+  <div class="cell" style="background:var(--cyan)"><div class="tag mono"><i></i>01 / 03</div><div><div class="num" data-to="12" data-suffix="+">12+</div><div class="mono lab">Products shipped in 2026</div></div></div>
+  <div class="cell" style="background:var(--pink)"><div class="tag mono"><i></i>02 / 03</div><div><div class="num" data-to="4">4</div><div class="mono lab">Live products you can try right now</div></div></div>
+  <div class="cell" style="background:var(--mus)"><div class="tag mono"><i></i>03 / 03</div><div><div class="num small" data-to="2020" data-from="2010" data-prefix="Since<br>">Since<br>2020</div><div class="mono lab">Writing code every week</div></div></div>
+ </div>
+</section>
+
+<section id="about" aria-labelledby="about-h">
+ <div class="story">
+  <span class="mono">About</span>
+  <h2 id="about-h"><span class="split-h">Code challenges were the start.</span><svg class="scribble" viewBox="0 0 300 22" aria-hidden="true"><path d="M4 14 C 60 4, 120 20, 180 10 S 270 6, 296 12"/></svg></h2>
+  <p class="split-p">I started coding seriously during the 2020 lockdown, working through challenges on HackerRank. Since then, I've built across full-stack development and web3.</p>
+  <p class="sub split-p">I also write technical articles on dev.to. Away from code: chess, football (I'm a culer, Barça all the way), console games, anime and astronomy.</p>
+  <div class="ctas" id="aboutCtas"><a class="btn pri" href={GITHUB}>Explore my GitHub</a><a class="btn" href={DEVTO}>Read my articles</a></div>
+ </div>
+ <div class="panel" id="panel">
+  <div class="bar"><span>JOSHUA HASSAN / DIGITAL NOMAD / WORKING WORLDWIDE</span><span class="chip">README</span></div>
+  <div class="body" id="pbody">
+   <div class="row"><span class="mono key">Now</span><span style="font-size:18px">Software engineer at Stablezact (formerly Coinley)</span></div>
+   <div class="row"><span class="mono key">Also</span><a style="font-size:18px;text-decoration:none" href="https://synquanta.com">Co-founder, Synquanta ↗</a></div>
+   <div class="row"><span class="mono key">Writing</span><a style="font-size:18px;text-decoration:none" href={DEVTO}>Technical articles on dev.to ↗</a></div>
+   <div class="row"><span class="mono" style="color:var(--ink)">Shipped with</span></div>
+   <div class="row stack"><span class="mono">01</span><div><b>Interfaces</b><span>React, Next.js, TypeScript, Tailwind, GSAP</span></div></div>
+   <div class="row stack"><span class="mono">02</span><div><b>Services and data</b><span>Python / Django, FastAPI, Node.js, PostgreSQL, Telegram bots</span></div></div>
+   <div class="row stack"><span class="mono">03</span><div><b>Real-time infrastructure</b><span>Cloudflare Workers, D1, Durable Objects, Vercel</span></div></div>
+   <div class="row stack"><span class="mono">04</span><div><b>Web3</b><span>Solidity, smart contracts, on-chain apps</span></div></div>
+   <div class="row tagsrow"><span class="mono" style="color:var(--ink)">Outside the editor</span><em>Chess</em><em>Barça (culer)</em><em>Console games</em><em>Anime</em><em>Astronomy</em></div>
+  </div>
+ </div>
+</section>
+
+<section id="approach" aria-labelledby="approach-h">
+ <div class="track">
+  <div class="sticky">
+   <div class="head"><div><div class="mono k">Approach <span id="ap-prog"></span></div><h2 id="approach-h">How I work.</h2></div><p>Three steps, from the first conversation to launch. Your product, your code, your ownership.</p></div>
+   <div class="rail" aria-hidden="true"><div class="seg"><i></i><b></b></div><div class="seg"><i></i><b></b></div><div class="seg"><i></i><b></b></div></div>
+   <div class="mods">
+    <div class="mod" style="--c:var(--cyan)"><div class="bar"><span class="mono">01 / 03</span><span class="act">ACTIVE</span></div><div class="body"><div><h3>I research</h3><p>Understand your users, market and competition.</p></div><div class="mbars" aria-hidden="true"><span style="--w:120px;--h:90px;--b:var(--cyan)"></span><span style="--w:70px;--h:140px;--b:var(--pink)"></span><span style="--w:90px;--h:60px;--b:var(--mus)"></span><span style="--w:60px;--h:110px;--b:var(--cob)"></span></div></div></div>
+    <div class="mod" style="--c:var(--pink)"><div class="bar"><span class="mono">02 / 03</span><span class="act">ACTIVE</span></div><div class="body"><div><h3>I design</h3><p>Map the product and design the experience.</p></div><div class="mbars" aria-hidden="true"><span style="--w:60px;--h:130px;--b:var(--pink)"></span><span style="--w:130px;--h:70px;--b:var(--cob)"></span><span style="--w:60px;--h:100px;--b:var(--cyan)"></span><span style="--w:80px;--h:50px;--b:var(--mus)"></span></div></div></div>
+    <div class="mod" style="--c:var(--mus)"><div class="bar"><span class="mono">03 / 03</span><span class="act">ACTIVE</span></div><div class="body"><div><h3>I build</h3><p>Engineer fast, reliable web and mobile products, and ship to launch.</p></div><div class="mbars" aria-hidden="true"><span style="--w:90px;--h:150px;--b:var(--mus)"></span><span style="--w:90px;--h:150px;--b:var(--cyan)"></span><span style="--w:90px;--h:150px;--b:var(--pink)"></span><span style="--w:60px;--h:150px;--b:var(--cob)"></span></div></div></div>
+   </div>
+   <div><a class="btn pri" href="#contact">Talk through your idea</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="experience" aria-labelledby="exp-h">
+ <div class="head"><div><div class="mono k">Experience</div><h2 id="exp-h">Where I've contributed.</h2></div></div>
+ <div class="table" id="table">
+  <div class="thead mono"><span>Company</span><span>Role</span><span>Where</span><span>When</span></div>
+  {experience.map((e) => (
+   <div class="trow">
+    <span class="co"><i></i>{e.href ? <a href={e.href} style="text-decoration:none">{e.co}</a> : e.co}{e.sub && <small>{e.sub}</small>}</span>
+    <span class="r">{e.role}</span><span class="w">{e.where}</span><span class="d">{e.when}</span>
+   </div>
+  ))}
+  <div class="scan" id="scan" aria-hidden="true"><span>2026 → 2020</span></div>
+ </div>
+</section>
+
+<section id="contact" aria-labelledby="ct-h">
+ <div class="flood" id="flood" aria-hidden="true"></div>
+ <div class="ct">
+  <div class="l">
+   <div><span class="mono" style="color:#C9D0FF">Contact</span><h2 id="ct-h">What are you building?</h2><p>A shop, a landing page, a bot, a web app, or something else. Tell me what you have in mind.</p></div>
+   <div><div style="font-weight:600;font-size:20px">Joshua Hassan</div><div class="mono" style="color:#C9D0FF;margin-top:6px">Digital nomad. Working worldwide.</div></div>
+  </div>
+  <form id="form" novalidate>
+   <div class="bar"><span>NEW ENQUIRY</span><span style="color:#BDBDBD">TO: JOSHUA</span></div>
+   <div class="body">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="100" aria-describedby="err-name"><span class="field-err" id="err-name"></span></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="err-email"><span class="field-err" id="err-email"></span></label>
+    <label style="flex:1">What do you need built?<textarea name="message" required minlength="10" maxlength="5000" placeholder="What should it do, who is it for, and do you have a timeline?" aria-describedby="err-message"></textarea><span class="field-err" id="err-message"></span></label>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp_extra_note" tabindex="-1" autocomplete="new-password"></label></div>
+    <button class="send" type="submit">Send enquiry</button>
+    <div class="note" role="status" id="fnote"></div>
+   </div>
+  </form>
+ </div>
+ <footer class="wrap"><nav aria-label="Elsewhere"><a href={GITHUB}>GitHub</a><a href={LINKEDIN}>LinkedIn</a><a href={X}>X</a><a href={DEVTO}>dev.to</a></nav><span class="mono" style="color:#BDBDBD">© {year} Joshua Hassan</span><a href="#top">Back to top ↑</a></footer>
+</section>
+</main>
+
+<script>
+import '../scripts/motion.ts';
+import '../scripts/contact.ts';
+</script>
+</body>
+</html>
