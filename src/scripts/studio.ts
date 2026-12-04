@@ -56,7 +56,7 @@ const drift = $$('[data-drift]');
 
 // ---- work cards: outline draws, bar wipes, screenshot resolves from pixels
 type Px = HTMLSpanElement & { t: number };
-type Card = { el: HTMLElement; win: HTMLElement; bar: HTMLElement; edges: HTMLElement[]; px: Px[]; last: number; timed?: boolean };
+type Card = { el: HTMLElement; win: HTMLElement; bar: HTMLElement; edges: HTMLElement[]; px: Px[]; last: number; timed?: boolean; focused?: boolean };
 const cards: Card[] = $$('[data-boot]').map((win) => {
   const g = document.createElement('div');
   g.className = 'pxg';
@@ -166,7 +166,7 @@ function frame() {
     if (c.timed) continue;
     const r = c.win.getBoundingClientRect();
     if (r.top > vh + 40 && c.last === 0) continue;
-    bootCard(c, reduce ? 1 : clamp((vh - r.top) / (vh * 0.3)));
+    bootCard(c, reduce || c.focused ? 1 : clamp((vh - r.top) / (vh * 0.3)));
   }
 
   if (atable && scan) {
@@ -174,7 +174,9 @@ function frame() {
     const sp = reduce ? 1 : clamp((vh * 0.72 - tr.top) / tr.height);
     scan.style.transform = `translateY(${sp * tr.height}px)`;
     scan.style.opacity = sp > 0 && sp < 1 ? '1' : '0';
-    arows.forEach((row) => row.classList.toggle('on', sp >= 1 || row.offsetTop + 24 < sp * tr.height));
+    arows.forEach((row) =>
+      row.classList.toggle('on', sp >= 1 || row.offsetTop + 24 < sp * tr.height || row.matches(':focus-within')),
+    );
   }
 
   if (cta) {
@@ -237,7 +239,17 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 // Keyboard users must never land on a half-drawn card.
-cards.forEach((c) => c.el?.addEventListener('focusin', () => bootCard(c, 1)));
+cards.forEach((c) => {
+  c.el?.addEventListener('focusin', () => {
+    c.focused = true;
+    bootCard(c, 1);
+  });
+  c.el?.addEventListener('focusout', () => {
+    c.focused = false;
+  });
+});
+// Same for archive rows: a focused row is always shown sharp.
+arows.forEach((row) => row.addEventListener('focus', () => row.classList.add('on')));
 // Cards already on screen when the page opens build in on a short timer instead of waiting for a scroll.
 if (!reduce) {
   let order = 0;

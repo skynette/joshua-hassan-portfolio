@@ -143,3 +143,4 @@
  .d-next{flex-direction:column;align-items:stretch;gap:20px;padding-top:44px;padding-bottom:48px}.d-nl h2{font-size:52px}.d-nw{width:auto;height:200px}
 }
 .s-cta .flood span{margin-right:-1px}
+.arow:focus-visible{filter:none;opacity:1}
