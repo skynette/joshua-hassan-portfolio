@@ -18,8 +18,7 @@
   ],
   "routes": [
     { "pattern": "joshuasol.com", "custom_domain": true },
-    { "pattern": "www.joshuasol.com", "custom_domain": true },
-    { "pattern": "studio.joshuasol.com", "custom_domain": true }
+    { "pattern": "www.joshuasol.com", "custom_domain": true }
   ],
   "workers_dev": true,
   "observability": { "enabled": true }

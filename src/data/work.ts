@@ -1,10 +1,10 @@
-// Studio content: every project shown on studio.joshuasol.com.
-// Screenshots live in src/assets/studio/<slug>.png (hero), <slug>-2.png (a later section),
+// Work content: every project shown at joshuasol.com/work.
+// Screenshots live in src/assets/work/<slug>.png (hero), <slug>-2.png (a later section),
 // <slug>-m.png (mobile, 390 wide) and <slug>-full.png (top of the full page, for the hover preview).
 import type { ImageMetadata } from 'astro';
 
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/studio/*.png', { eager: true });
-const shot = (name: string) => shots[`../assets/studio/${name}.png`]?.default;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.png', { eager: true });
+const shot = (name: string) => shots[`../assets/work/${name}.png`]?.default;
 
 export type Project = {
   slug: string;
@@ -175,8 +175,7 @@ export const archive = [
   { name: 'Synqit', url: 'https://synqit.vercel.app', line: 'Landing page for a web3 collaboration platform.', img: shot('synqit')! },
 ].map((a) => ({ ...a, host: a.url.replace(/^https:\/\//, '') }));
 
-export const STUDIO = 'https://studio.joshuasol.com';
-export const HOME = 'https://joshuasol.com';
+export const SITE = 'https://joshuasol.com';
 export const LINKS = {
   github: 'https://github.com/skynette',
   linkedin: 'https://www.linkedin.com/in/joshua-hassan-01b443179/',

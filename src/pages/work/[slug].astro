@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import Studio from '../../layouts/Studio.astro';
-import { projects, type Project } from '../../data/studio';
+import Work from '../../layouts/Work.astro';
+import { projects, type Project } from '../../data/work';
 
 export function getStaticPaths() {
   return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
@@ -11,10 +11,10 @@ const { p, next } = Astro.props as { p: Project; next: Project };
 let n = 0;
 const words = p.name.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ })));
 ---
-<Studio title={`${p.name} · Studio · Joshua Hassan`} description={p.line} path={`/${p.slug}`}>
+<Work title={`${p.name} · Work · Joshua Hassan`} description={p.line} path={`/work/${p.slug}`}>
 <div class="d-page" style={`--c:${p.color};--bi:${p.ink ?? 'var(--ink)'}`}>
  <section class="d-hero wrap" aria-labelledby="d-name">
-  <a class="mono d-back" href={`./#p-${p.slug}`}>← All work</a>
+  <a class="mono d-back" href={`/work#p-${p.slug}`}>← All work</a>
   <div class="d-top">
    <h1 id="d-name" class="d-name" aria-label={p.name} style={`--len:${p.name.length}`}>{words.map((w, wi) => <>{wi > 0 && ' '}<span class="wd" aria-hidden="true">{w.map(({ ch, i }) => <span class="ch" style={`--i:${i}`}>{ch}</span>)}</span></>)}</h1>
    <div class="d-side rise late">
@@ -51,15 +51,15 @@ const words = p.name.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ })))
 
  <section class="d-next wrap" aria-labelledby="d-next-h" style={`--n:${next.color};--ni:${next.ink ?? 'var(--ink)'}`}>
   <div class="d-fill" aria-hidden="true"></div>
-  <a class="d-nl" href={next.slug}>
+  <a class="d-nl" href={`/work/${next.slug}`}>
    <span class="mono">Next project</span>
    <h2 id="d-next-h">{next.name} →</h2>
    <p>{next.line}</p>
   </a>
-  <a class="cw d-nw" href={next.slug} tabindex="-1" aria-hidden="true" style={`--c:${next.color};--bi:${next.ink ?? 'var(--ink)'};view-transition-name:shot-${next.slug}`}>
+  <a class="cw d-nw" href={`/work/${next.slug}`} tabindex="-1" aria-hidden="true" style={`--c:${next.color};--bi:${next.ink ?? 'var(--ink)'};view-transition-name:shot-${next.slug}`}>
    <div class="cw-bar"><span>{next.host}</span></div>
    <div class="cw-view"><Image src={next.img} alt="" widths={[480, 960]} sizes="(max-width: 900px) 100vw, 460px" /></div>
   </a>
  </section>
 </div>
-</Studio>
+</Work>

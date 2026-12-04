@@ -1,4 +1,4 @@
-/* studio.joshuasol.com. Builds on site.css (tokens, buttons, header, footer, .line/.rise/.hw, flood, scan). */
+/* joshuasol.com/work and project pages. Builds on site.css (tokens, buttons, header, footer, .line/.rise/.hw, flood, scan). */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* page-to-page: the clicked project's window grows into the project page's big shot */

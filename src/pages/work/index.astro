@@ -1,23 +1,23 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import Studio from '../../layouts/Studio.astro';
-import { projects, archive, HOME } from '../../data/studio';
+import Work from '../../layouts/Work.astro';
+import { projects, archive } from '../../data/work';
 
 const fulls = await Promise.all(projects.map((p) => getImage({ src: p.full, width: 720, format: 'webp', quality: 70 })));
 ---
-<Studio
- title="Studio · Joshua Hassan"
+<Work
+ title="Work · Joshua Hassan"
  description="Some of what Joshua Hassan has built: products, shops and sites for businesses, and early work. Open any of them and try it."
- path="/"
+ path="/work"
 >
 <section class="s-hero wrap" id="top">
  <div class="s-hcopy" data-drift>
-  <span class="mono rise">Studio</span>
+  <span class="mono rise">Work</span>
   <h1><span class="line"><span>Some of what</span></span><span class="line"><span>I've built.</span></span></h1>
  </div>
  <div class="s-hside" data-drift>
   <p class="s-intro" data-words>A selection, not the whole list. Some client sites have gone offline over the years and some work I can't show. These are the ones you can open and try right now.</p>
-  <div class="ctas rise late"><a class="btn pri" href={`${HOME}/#contact`}>Start a project</a><a class="btn" href="#archive">See the archive</a></div>
+  <div class="ctas rise late"><a class="btn pri" href="/#contact">Start a project</a><a class="btn" href="#archive">See the archive</a></div>
  </div>
 </section>
 
@@ -34,7 +34,7 @@ const fulls = await Promise.all(projects.map((p) => getImage({ src: p.full, widt
      </div>
      <span class="edge t"></span><span class="edge r"></span><span class="edge b"></span><span class="edge l"></span>
     </div>
-    <div class="c-title"><h3><a class="stretch" href={p.slug}>{p.name}</a></h3><a class="visit" href={p.url} aria-label={`Visit ${p.name} live site`}>Visit ↗</a></div>
+    <div class="c-title"><h3><a class="stretch" href={`/work/${p.slug}`}>{p.name}</a></h3><a class="visit" href={p.url} aria-label={`Visit ${p.name} live site`}>Visit ↗</a></div>
     <p>{p.line}</p>
     <div class="c-tag">{p.tag}</div>
    </article>
@@ -65,7 +65,7 @@ const fulls = await Promise.all(projects.map((p) => getImage({ src: p.full, widt
  <div class="flood" id="flood" aria-hidden="true"></div>
  <div class="s-cta-in wrap">
   <div><h2 id="cta-h" data-scrub-words>Want something like these?</h2><p>Tell me what you're building and I'll reply with how I'd approach it.</p></div>
-  <a class="send-link" href={`${HOME}/#contact`}>Tell me what you're building</a>
+  <a class="send-link" href="/#contact">Tell me what you're building</a>
  </div>
 </section>
-</Studio>
+</Work>

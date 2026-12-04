@@ -1,21 +1,18 @@
 ---
-// Shared shell for studio.joshuasol.com: head, header and footer.
-// Pages are built under /studio/ and served at the root of the studio host by the Worker,
-// so every link between studio pages is relative.
+// Shared shell for joshuasol.com/work and the project pages: head, header and footer.
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/site.css';
-import '../styles/studio.css';
-import { STUDIO, HOME, LINKS } from '../data/studio';
+import '../styles/work.css';
+import { SITE, LINKS } from '../data/work';
 
 interface Props {
   title: string;
   description: string;
-  path: string; // path on the studio host, e.g. "/" or "/tender"
-  home?: string; // relative link to the studio home from this page
+  path: string; // e.g. "/work" or "/work/tender"
 }
-const { title, description, path, home = './' } = Astro.props;
-const url = `${STUDIO}${path}`;
+const { title, description, path } = Astro.props;
+const url = `${SITE}${path}`;
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -28,35 +25,35 @@ const year = new Date().getFullYear();
 <link rel="canonical" href={url}>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!-- Opt in to page-to-page transitions here, in the head, so the browser sees it before the first frame. -->
+<!-- Opt in to page-to-page transitions here, in the head: Chrome skips the opt-in when it is only in a linked stylesheet. -->
 <style is:inline>@view-transition{navigation:auto}</style>
 <meta property="og:type" content="website">
 <meta property="og:url" content={url}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content={`${STUDIO}/og.png`}>
+<meta property="og:image" content={`${SITE}/work/og.png`}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@cut3josh">
 </head>
-<body class="studio">
+<body class="work">
 <a class="skip" href="#main">Skip to content</a>
 <header class="strip wrap s-strip">
- <a class="s-brand" href={home}><strong>Joshua Hassan</strong><span class="mono">/ Studio</span></a>
- <nav aria-label="Studio"><a href={`${home}#work`}>Work</a><a href={`${home}#archive`}>Archive</a><a href={HOME}>joshuasol.com ↗</a></nav>
- <a class="btn pri s-hcta" href={`${HOME}/#contact`}>Start a project</a>
+ <a class="s-brand" href="/"><strong>Joshua Hassan</strong><span class="mono">/ Work</span></a>
+ <nav aria-label="Main"><a href="/work#work">Projects</a><a href="/work#archive">Archive</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+ <a class="btn pri s-hcta" href="/#contact">Start a project</a>
 </header>
 <main id="main">
  <slot />
 </main>
 <footer class="wrap">
- <nav aria-label="Elsewhere"><a href={LINKS.github}>GitHub</a><a href={LINKS.linkedin}>LinkedIn</a><a href={LINKS.x}>X</a><a href={LINKS.devto}>dev.to</a><a href={HOME}>joshuasol.com</a></nav>
+ <nav aria-label="Elsewhere"><a href={LINKS.github}>GitHub</a><a href={LINKS.linkedin}>LinkedIn</a><a href={LINKS.x}>X</a><a href={LINKS.devto}>dev.to</a><a href="/CV.pdf">CV</a></nav>
  <span class="mono" style="color:#BDBDBD">© {year} Joshua Hassan</span>
  <a href="#main">Back to top ↑</a>
 </footer>
 <script>
-import '../scripts/studio.ts';
+import '../scripts/work.ts';
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Motion for studio.joshuasol.com. Same rules as the home page: native scroll, and every scroll
+// Motion for joshuasol.com/work and the project pages. Same rules as the home page: native scroll, and every scroll
 // effect is a pure function of scroll position, so it plays backwards on the way up and is in the
 // right state after a refresh. Load-time entrances run once. Reduced motion shows everything in place.
 
