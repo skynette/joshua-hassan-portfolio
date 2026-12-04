@@ -5,4 +5,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://joshuasol.com',
   trailingSlash: 'ignore',
+  // Pages build as /studio/tender.html so the Worker can serve them at studio.joshuasol.com/tender without redirects.
+  build: { format: 'file' },
 });

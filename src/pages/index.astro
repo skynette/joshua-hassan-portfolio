@@ -138,6 +138,7 @@ const shotSizes = '(max-width: 900px) 100vw, 60vw';
      </div>
      <div class="list" id="plist">
       {projects.map((p, i) => <a href="#work" data-i={i} class={i === 0 ? 'on' : undefined} style={`--c:${p.color}`}><i></i>{p.name}<span class="mono">{pad(i + 1)}</span></a>)}
+      <a class="studio" href="https://studio.joshuasol.com">More projects at studio.joshuasol.com ↗</a>
      </div>
     </div>
    </div>
@@ -151,6 +152,7 @@ const shotSizes = '(max-width: 900px) 100vw, 60vw';
     <h3>{p.name}</h3><p>{p.short}</p><a class="btn pri" href={`https://${p.host}`}>{p.cta}</a>
    </div>
   ))}
+  <a class="btn" href="https://studio.joshuasol.com">More projects at the studio ↗</a>
  </div>
 </section>
 
@@ -235,7 +237,7 @@ const shotSizes = '(max-width: 900px) 100vw, 60vw';
    </div>
   </form>
  </div>
- <footer class="wrap"><nav aria-label="Elsewhere"><a href={GITHUB}>GitHub</a><a href={LINKEDIN}>LinkedIn</a><a href={X}>X</a><a href={DEVTO}>dev.to</a><a href="/CV.pdf">CV</a></nav><span class="mono" style="color:#BDBDBD">© {year} Joshua Hassan</span><a href="#top">Back to top ↑</a></footer>
+ <footer class="wrap"><nav aria-label="Elsewhere"><a href={GITHUB}>GitHub</a><a href={LINKEDIN}>LinkedIn</a><a href={X}>X</a><a href={DEVTO}>dev.to</a><a href="https://studio.joshuasol.com">Project studio</a><a href="/CV.pdf">CV</a></nav><span class="mono" style="color:#BDBDBD">© {year} Joshua Hassan</span><a href="#top">Back to top ↑</a></footer>
 </section>
 </main>
 

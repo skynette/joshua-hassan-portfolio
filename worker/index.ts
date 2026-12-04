@@ -1,11 +1,16 @@
 // joshuasol.com edge Worker.
 // - www.joshuasol.com redirects to the apex.
 // - POST /api/contact emails the enquiry to CONTACT_TO (a verified Email Routing address, set as a secret).
+// - studio.joshuasol.com serves the pages built under /studio/ at its own root
+//   (studio.joshuasol.com/tender -> dist/studio/tender.html); joshuasol.com/studio/* redirects there.
 // - Everything else is served from the static Astro build in dist/.
 
 type WorkerEnv = Env & { CONTACT_TO?: string };
 
 const APEX = 'joshuasol.com';
+const STUDIO = `studio.${APEX}`;
+// Files the studio pages load from the site root rather than from /studio/.
+const SHARED = /^\/(_astro\/|favicon\.svg$)/;
 const FROM = { email: 'site@joshuasol.com', name: 'joshuasol.com' };
 const MAX_BODY = 16_000; // bytes
 const LIMITS = { name: 100, email: 200, message: 5000 } as const;
@@ -107,12 +112,50 @@ async function handleContact(request: Request, env: WorkerEnv, url: URL): Promis
   return json(200, { ok: true });
 }
 
+// studio.localhost is the local stand-in for the studio host (browsers resolve *.localhost to this machine).
+const isStudioHost = (host: string) => host === STUDIO || host === 'studio.localhost';
+
+async function serveStudio(request: Request, env: WorkerEnv, url: URL): Promise<Response> {
+  const path = url.pathname;
+  if (SHARED.test(path)) return env.ASSETS.fetch(request);
+  // Keep one address per page: /studio/tender on this host is the same page as /tender.
+  if (path === '/studio' || path.startsWith('/studio/')) {
+    const to = new URL(url);
+    to.pathname = path.slice('/studio'.length) || '/';
+    return Response.redirect(to.toString(), 301);
+  }
+  const inner = new URL(url);
+  inner.pathname = path === '/' ? '/studio' : `/studio${path}`;
+  const res = await env.ASSETS.fetch(new Request(inner, request));
+  // Asset redirects (e.g. a trailing slash) point at /studio/...; map them back to this host's paths.
+  const loc = res.headers.get('location');
+  if (res.status >= 300 && res.status < 400 && loc) {
+    const target = new URL(loc, inner);
+    if (target.pathname === '/studio' || target.pathname.startsWith('/studio/')) {
+      target.pathname = target.pathname.slice('/studio'.length) || '/';
+      target.host = url.host;
+      target.protocol = url.protocol;
+      const headers = new Headers(res.headers);
+      headers.set('location', target.toString());
+      return new Response(res.body, { status: res.status, headers });
+    }
+  }
+  return res;
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.hostname === `www.${APEX}`) {
       url.hostname = APEX;
       return Response.redirect(url.toString(), 301);
+    }
+    if (isStudioHost(url.hostname)) return serveStudio(request, env, url);
+    if (url.hostname === APEX && (url.pathname === '/studio' || url.pathname.startsWith('/studio/'))) {
+      const to = new URL(url);
+      to.hostname = STUDIO;
+      to.pathname = url.pathname.slice('/studio'.length) || '/';
+      return Response.redirect(to.toString(), 301);
     }
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
     return env.ASSETS.fetch(request);

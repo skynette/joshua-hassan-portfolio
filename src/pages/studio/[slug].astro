@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Studio from '../../layouts/Studio.astro';
+import { projects, type Project } from '../../data/studio';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+// Letters rise one by one; each word stays together so names wrap between words, not inside them.
+let n = 0;
+const words = p.name.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ })));
+---
+<Studio title={`${p.name} · Studio · Joshua Hassan`} description={p.line} path={`/${p.slug}`}>
+<div class="d-page" style={`--c:${p.color};--bi:${p.ink ?? 'var(--ink)'}`}>
+ <section class="d-hero wrap" aria-labelledby="d-name">
+  <a class="mono d-back" href={`./#p-${p.slug}`}>← All work</a>
+  <div class="d-top">
+   <h1 id="d-name" class="d-name" aria-label={p.name} style={`--len:${p.name.length}`}>{words.map((w, wi) => <>{wi > 0 && ' '}<span class="wd" aria-hidden="true">{w.map(({ ch, i }) => <span class="ch" style={`--i:${i}`}>{ch}</span>)}</span></>)}</h1>
+   <div class="d-side rise late">
+    <p>{p.line}</p>
+    <a class="btn pri" href={p.url}>Visit {p.host} ↗</a>
+    <span class="mono d-stack">Built with {p.stack}</span>
+   </div>
+  </div>
+ </section>
+
+ <div class="d-shot wrap">
+  <div class="cw d-win" style={`view-transition-name:shot-${p.slug}`} data-widen>
+   <div class="cw-bar"><span>{p.host}</span><a href={p.url} tabindex="-1">Open ↗</a></div>
+   <div class="cw-view"><Image src={p.img} alt={`${p.name} home page`} widths={[960, 1440, 1920]} sizes="(max-width: 900px) 100vw, 94vw" loading="eager" fetchpriority="high" /></div>
+  </div>
+ </div>
+
+ <section class="d-about wrap" aria-labelledby="d-about-h">
+  <div class="d-al"><span class="mono">About the project</span><h2 id="d-about-h" class="split-h">{p.headline}</h2></div>
+  <div class="d-ar">
+   {p.about.map(([k, v]) => <div class="d-row"><h3>{k}</h3><p>{v}</p></div>)}
+  </div>
+ </section>
+
+ <section class="d-gal wrap" aria-label="More screenshots">
+  <span class="mono">More of it</span>
+  <div class={p.second ? 'd-gg' : 'd-gg one'}>
+   {p.second && (
+    <div class="cw g-desk" data-par="-40"><div class="cw-bar"><span>Desktop, 1280</span></div><div class="cw-view"><Image src={p.second} alt={`Another section of ${p.name}, desktop`} widths={[960, 1440]} sizes="(max-width: 900px) 100vw, 70vw" /></div></div>
+   )}
+   <div class="cw g-mob" data-par="40"><div class="cw-bar"><span>Mobile, 390</span></div><div class="cw-view"><Image src={p.mobile} alt={`${p.name} on a phone`} widths={[390, 780]} sizes="(max-width: 900px) 100vw, 300px" /></div></div>
+  </div>
+ </section>
+
+ <section class="d-next wrap" aria-labelledby="d-next-h" style={`--n:${next.color};--ni:${next.ink ?? 'var(--ink)'}`}>
+  <div class="d-fill" aria-hidden="true"></div>
+  <a class="d-nl" href={next.slug}>
+   <span class="mono">Next project</span>
+   <h2 id="d-next-h">{next.name} →</h2>
+   <p>{next.line}</p>
+  </a>
+  <a class="cw d-nw" href={next.slug} tabindex="-1" aria-hidden="true" style={`--c:${next.color};--bi:${next.ink ?? 'var(--ink)'};view-transition-name:shot-${next.slug}`}>
+   <div class="cw-bar"><span>{next.host}</span></div>
+   <div class="cw-view"><Image src={next.img} alt="" widths={[480, 960]} sizes="(max-width: 900px) 100vw, 460px" /></div>
+  </a>
+ </section>
+</div>
+</Studio>
