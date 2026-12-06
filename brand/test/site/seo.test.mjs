@@ -142,3 +142,17 @@ test('the guide never types the cursor as an underscore, except in its own don\'
   assert.equal((text.match(/_/g) || []).length, 1, 'one underscore, in the crossed-out example');
   assert.match(body, /class="g-fake"[^>]*>~\/joshuasol_</);
 });
+
+test('the site wears the brand: mark in the header, wordmark and brand link in the footer', () => {
+  for (const f of pages.filter((p) => p !== 'brand.html')) {
+    const h = readFileSync(DIST + f, 'utf8');
+    const body = h.slice(h.indexOf('<body'));
+    assert.match(body, /<img[^>]*src="\/brand\/logo\/mark\.svg"/, `${f}: mark`);
+    if (f === '404.html') continue;
+    const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
+    assert.match(header, /<a[^>]*href="\/"[^>]*>\s*<img[^>]*src="\/brand\/logo\/mark\.svg"/, `${f}: header mark links home`);
+    const footer = body.slice(body.indexOf('<footer'), body.indexOf('</footer>'));
+    assert.match(footer, /src="\/brand\/logo\/wordmark-dark\.svg"/, `${f}: footer wordmark`);
+    assert.match(footer, /href="\/brand"/, `${f}: footer brand link`);
+  }
+});
