@@ -43,3 +43,19 @@ test('lockups include clear space', () => {
   }
   assert.match(lockupSvg({ layout: 'horizontal', ground: 'light', byline: true }), /data-part="byline"/);
 });
+
+test('outlined glyph contours are closed', async () => {
+  const { outline } = await import('../src/wordmark.mjs');
+  for (const weight of [500, 600]) {
+    for (const g of outline('~/JOSHUA HASSAN SOFTWARE ENGINEER joshuasol', { weight, fontSize: 20 }).glyphs) {
+      assert.doesNotMatch(g.d, /NaN/, `${weight} '${g.ch}' has NaN`);
+      for (const sub of g.d.split('M').filter(Boolean)) {
+        if (/Z\s*$/.test(sub)) continue;
+        const nums = sub.replace(/[A-Za-z]/g, ' ').trim().split(/\s+/).map(Number);
+        const [x0, y0] = nums;
+        const [x1, y1] = nums.slice(-2);
+        assert.ok(Math.abs(x0 - x1) < 0.02 && Math.abs(y0 - y1) < 0.02, `${weight} '${g.ch}' contour not closed`);
+      }
+    }
+  }
+});
