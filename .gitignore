@@ -17,3 +17,5 @@ npm-debug.log*
 
 # design working files (canvas, refs, prototypes) stay local
 design/
+
+.superpowers/
