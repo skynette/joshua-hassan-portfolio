@@ -132,3 +132,11 @@ test('every guide download exists', () => {
     assert.ok(downloads.includes(f), `${f} offered as a download`);
   }
 });
+
+test('the guide never types the cursor as an underscore, except in its own don\'t', () => {
+  const h = readFileSync(`${DIST}brand.html`, 'utf8');
+  const body = h.slice(h.indexOf('<body')).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  const text = body.replace(/<[^>]*>/g, ' ');
+  assert.equal((text.match(/_/g) || []).length, 1, 'one underscore, in the crossed-out example');
+  assert.match(body, /class="g-fake"[^>]*>~\/joshuasol_</);
+});

@@ -9,6 +9,7 @@
     "deploy": "npm run build && wrangler deploy",
     "check": "astro check && tsc -p worker/tsconfig.json --noEmit",
     "brand": "node brand/build.mjs",
+    "cover": "node brand/cover.mjs",
     "test:brand": "node --test \"brand/test/*.test.mjs\"",
     "test:seo": "npm run build && node --test \"brand/test/site/*.test.mjs\""
   },

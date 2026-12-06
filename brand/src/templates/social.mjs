@@ -68,6 +68,7 @@ function wide({ width, height, safe, scale = 1 }) {
 
 /** 1200×630-style card: big headline on the left, a visual on the right. */
 function card({ width, height, safe, headline, kicker, dark = false, visual = 'windows', titleSize = 84 }) {
+  // A title has the room between its top and the domain line; brand/cover.mjs shrinks it to fit.
   const lockH = 48;
   const right = safe.x + safe.w;
   let vis = '';
@@ -84,7 +85,7 @@ function card({ width, height, safe, headline, kicker, dark = false, visual = 'w
   const body =
     lockup(dark, lockH, safe.x, safe.y) +
     (kicker ? `<div data-content class="abs hud" style="left:${safe.x}px;top:${safe.y + 92}px;font-size:15px">${esc(kicker)}</div>` : '') +
-    `<div data-content class="abs head" style="left:${safe.x}px;top:${safe.y + 128}px;font-size:${titleSize}px;max-width:${visual ? safe.w * 0.6 : safe.w}px">${esc(headline)}</div>` +
+    `<div data-content data-title class="abs head" style="left:${safe.x}px;top:${safe.y + 128}px;font-size:${titleSize}px;max-width:${visual ? safe.w * 0.6 : safe.w}px">${esc(headline)}</div>` +
     `<div data-content class="abs hud" style="left:${safe.x}px;top:${safe.y + safe.h - 20}px;font-size:15px">${COPY.domain}</div>` +
     vis;
   return doc({ width, height, dark, body });
@@ -102,7 +103,10 @@ export const SOCIAL = {
     html() { return wide({ ...this, scale: 1.1 }); },
   },
   'x-header': {
-    width: 1500, height: 500, safe: { x: 300, y: 90, w: 1150, h: 320 },
+    // The profile photo overlaps the bottom-left (about 134px at 16px in on a 600px-wide header,
+    // centred on the bottom edge). Content starts right of it and the test keeps it out of `avoid`.
+    width: 1500, height: 500, safe: { x: 420, y: 90, w: 1030, h: 320 },
+    avoid: { cx: 208, cy: 500, r: 180 },
     html() { return wide({ ...this, scale: 1.1 }); },
   },
   'github-header': {
@@ -111,14 +115,16 @@ export const SOCIAL = {
   },
   'github-preview': {
     width: 1280, height: 640, safe: { x: 80, y: 80, w: 1120, h: 480 },
-    html({ title = 'joshuasol' } = {}) {
-      return card({ ...this, headline: title, kicker: 'github.com/skynette', dark: true, visual: 'mark', titleSize: 92 });
+    cover: true,
+    html({ title = 'joshuasol', titleSize = 92 } = {}) {
+      return card({ ...this, headline: title, kicker: 'github.com/skynette', dark: true, visual: 'mark', titleSize });
     },
   },
   'devto-cover': {
     width: 1000, height: 420, safe: { x: 60, y: 50, w: 880, h: 320 },
-    html({ title = 'Notes from ~/joshuasol' } = {}) {
-      return card({ ...this, headline: title, kicker: 'dev.to / technical articles', visual: null, titleSize: 64 });
+    cover: true,
+    html({ title = 'Notes from ~/joshuasol', titleSize = 64 } = {}) {
+      return card({ ...this, headline: title, kicker: 'dev.to / technical articles', visual: null, titleSize });
     },
   },
   'og-home': {
