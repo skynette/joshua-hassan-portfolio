@@ -12,6 +12,7 @@ import { signatureHtml } from './src/templates/signature.mjs';
 import { cardHtml, letterheadHtml, CARD } from './src/templates/print.mjs';
 import { SOCIAL } from './src/templates/social.mjs';
 import { markBlinkSvg, wordmarkTypeSvg } from './src/motion.mjs';
+import { contactSheet } from './contact-sheet.mjs';
 
 const OUT = new URL('../public/brand/', import.meta.url).pathname;
 const dir = (d) => (mkdirSync(OUT + d, { recursive: true }), OUT + d + '/');
@@ -98,7 +99,7 @@ async function motion() {
   writeFileSync(`${d}wordmark-type-dark.svg`, wordmarkTypeSvg({ ground: 'dark' }));
 }
 
-export const steps = [logos, icons, social, business, motion];
+export const steps = [logos, icons, social, business, motion, contactSheet];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {

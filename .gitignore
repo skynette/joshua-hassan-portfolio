@@ -19,3 +19,6 @@ npm-debug.log*
 design/
 
 .superpowers/
+
+# brand kit review page (generated)
+brand/contact-sheet.html
