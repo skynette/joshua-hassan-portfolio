@@ -28,6 +28,17 @@ type Draft = Omit<Project, 'host' | 'img' | 'second' | 'mobile' | 'full'>;
 
 const drafts: Draft[] = [
   {
+    slug: 'cube', name: 'joshuasol cube', url: 'https://cube.joshuasol.com', color: 'var(--org)',
+    line: 'A one-page speedcube store. Scroll, and the 3×3 takes itself apart and solves itself.',
+    tag: '3D STORE', stack: 'Next.js, three.js (React Three Fiber), Lenis and Blender',
+    headline: 'A cube store you scroll through like a film.',
+    about: [
+      ['The problem', 'A speedcube looks like every other speedcube in a product photo. What sells one is how it moves and how it feels, and a flat grid of pictures shows neither.'],
+      ['What it does', "As you scroll, the 3×3 lifts out of its box, breaks into its 26 pieces, solves itself, joins the rest of the range of eight puzzles, swaps finishes and lands on a desk. Then you pick a puzzle and a finish and add it to the bag. Orders aren't open yet."],
+      ['What I did', 'Designed and built the store, and made every model and still in Blender. With reduced motion or no WebGL, the page falls back to rendered stills.'],
+    ],
+  },
+  {
     slug: 'tender', name: 'Tender', url: 'https://tender.joshuasol.com', color: 'var(--mus)',
     line: 'Turn a client brief into a scoped quote, with a timeline and a client-ready PDF.',
     tag: 'BRIEF → QUOTE', stack: 'Next.js, GSAP and Lenis',
