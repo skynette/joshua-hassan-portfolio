@@ -147,12 +147,35 @@ test('the site wears the brand: mark in the header, wordmark and brand link in t
   for (const f of pages.filter((p) => p !== 'brand.html')) {
     const h = readFileSync(DIST + f, 'utf8');
     const body = h.slice(h.indexOf('<body'));
-    assert.match(body, /<img[^>]*src="\/brand\/logo\/mark\.svg"/, `${f}: mark`);
+    assert.match(body, /<img[^>]*src="\/brand\/(logo\/mark|motion\/mark-blink)\.svg"/, `${f}: mark`);
     if (f === '404.html') continue;
     const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
-    assert.match(header, /<a[^>]*href="\/"[^>]*>\s*<img[^>]*src="\/brand\/logo\/mark\.svg"/, `${f}: header mark links home`);
+    assert.match(header, /<a[^>]*href="\/"[^>]*>\s*<img[^>]*src="\/brand\/motion\/mark-blink\.svg"/, `${f}: header mark blinks and links home`);
     const footer = body.slice(body.indexOf('<footer'), body.indexOf('</footer>'));
-    assert.match(footer, /src="\/brand\/logo\/wordmark-dark\.svg"/, `${f}: footer wordmark`);
+    assert.match(footer, /src="\/brand\/motion\/wordmark-blink-dark\.svg"/, `${f}: footer wordmark blinks`);
     assert.match(footer, /href="\/brand"/, `${f}: footer brand link`);
+  }
+});
+
+test('the hero headline ends on the cursor, which blinks only when motion is allowed', () => {
+  const h = readFileSync(`${DIST}index.html`, 'utf8');
+  const h1 = h.slice(h.indexOf('<h1'), h.indexOf('</h1>'));
+  assert.match(h1, /Let's build <span class="nw">it\.<span class="cur" aria-hidden="true"><\/span><\/span>/, 'cursor never wraps away from the last word');
+  const css = readFileSync(`${ROOT}src/styles/site.css`, 'utf8');
+  const blink = css.match(/@media \(prefers-reduced-motion:no-preference\)\{\.cur\{animation:[^}]*\}[^}]*\}\}/);
+  assert.ok(blink, 'blink lives inside the no-preference query');
+  assert.ok(!css.replace(blink[0], '').includes('.cur{animation'), 'no blink outside it');
+  assert.match(css, /\.cur\{[^}]*background:var\(--ink\)/, 'ink cursor on a light ground');
+});
+
+test('in-page links (nav, back to top) scroll smoothly, unless motion is reduced', () => {
+  const css = readFileSync(`${ROOT}src/styles/site.css`, 'utf8');
+  assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{html\{scroll-behavior:smooth\}\}/);
+  assert.ok(!/html\{[^}]*scroll-behavior:smooth/.test(css.replace(/@media \(prefers-reduced-motion:no-preference\)\{html\{scroll-behavior:smooth\}\}/, '')), 'only inside the query');
+  for (const f of ['index.html', 'work.html']) {
+    const h = readFileSync(DIST + f, 'utf8');
+    const footer = h.slice(h.indexOf('<footer'), h.indexOf('</footer>'));
+    const target = footer.match(/href="#([^"]+)"[^>]*>Back to top/)?.[1];
+    assert.ok(target && h.includes(`id="${target}"`), `${f}: back to top points at a real anchor`);
   }
 });

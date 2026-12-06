@@ -11,7 +11,7 @@ import { closeBrowser, renderPng, renderPdf } from './src/render.mjs';
 import { signatureHtml } from './src/templates/signature.mjs';
 import { cardHtml, letterheadHtml, CARD } from './src/templates/print.mjs';
 import { SOCIAL } from './src/templates/social.mjs';
-import { markBlinkSvg, wordmarkTypeSvg } from './src/motion.mjs';
+import { markBlinkSvg, wordmarkTypeSvg, wordmarkBlinkSvg } from './src/motion.mjs';
 import { contactSheet } from './contact-sheet.mjs';
 
 const OUT = new URL('../public/brand/', import.meta.url).pathname;
@@ -98,6 +98,8 @@ async function motion() {
   writeFileSync(`${d}mark-blink.svg`, markBlinkSvg());
   writeFileSync(`${d}wordmark-type.svg`, wordmarkTypeSvg({ ground: 'light' }));
   writeFileSync(`${d}wordmark-type-dark.svg`, wordmarkTypeSvg({ ground: 'dark' }));
+  writeFileSync(`${d}wordmark-blink.svg`, wordmarkBlinkSvg({ ground: 'light' }));
+  writeFileSync(`${d}wordmark-blink-dark.svg`, wordmarkBlinkSvg({ ground: 'dark' }));
 }
 
 export const steps = [logos, icons, social, business, motion, contactSheet];

@@ -1,7 +1,7 @@
 // Motion versions: the mark with a blinking cursor, and ~/joshuasol_ typing itself out.
 // The cursor blinks on/off in hard steps (1.1s), never fades. Reduced motion gets the static wordmark.
 import { markSvg } from './mark.mjs';
-import { wordmarkPaths, wordmarkColors } from './wordmark.mjs';
+import { wordmarkPaths, wordmarkColors, wordmarkSvg } from './wordmark.mjs';
 
 // CSS, not SMIL: SMIL can't see prefers-reduced-motion, so those viewers would get a blink forever.
 const BLINK_CSS = '@media (prefers-reduced-motion: no-preference){.cur{animation:blink 1.1s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}}';
@@ -10,6 +10,13 @@ export function markBlinkSvg() {
   // The cursor is the last rect in the mark; give it the blink.
   return markSvg()
     .replace(/(<rect x="33")/, '$1 class="cur"')
+    .replace(/(<svg[^>]*>)/, `$1<style>${BLINK_CSS}</style>`);
+}
+
+/** The static wordmark with its cursor blinking: for site headers and footers. */
+export function wordmarkBlinkSvg({ ground = 'light' } = {}) {
+  return wordmarkSvg({ ground })
+    .replace('data-part="cursor"', 'class="cur" data-part="cursor"')
     .replace(/(<svg[^>]*>)/, `$1<style>${BLINK_CSS}</style>`);
 }
 
