@@ -7,7 +7,9 @@ import { wordmarkSvg } from './src/wordmark.mjs';
 import { lockupSvg } from './src/lockup.mjs';
 import { favicon16Svg, favicon32Svg, AVATAR_SCALE, MASKABLE_SCALE } from './src/icons.mjs';
 import { icoFromPngs } from './src/ico.mjs';
-import { closeBrowser, renderPng } from './src/render.mjs';
+import { closeBrowser, renderPng, renderPdf } from './src/render.mjs';
+import { signatureHtml } from './src/templates/signature.mjs';
+import { cardHtml, letterheadHtml, CARD } from './src/templates/print.mjs';
 import { SOCIAL } from './src/templates/social.mjs';
 
 const OUT = new URL('../public/brand/', import.meta.url).pathname;
@@ -78,7 +80,17 @@ async function social() {
   }
 }
 
-export const steps = [logos, icons, social];
+async function business() {
+  const e = dir('email');
+  writeFileSync(`${e}signature.html`, signatureHtml());
+  writeFileSync(`${e}mark-96.png`, await svgToPng(markSvg(), 96));
+  const p = dir('print');
+  writeFileSync(`${p}business-card.pdf`, await renderPdf(cardHtml(), CARD));
+  writeFileSync(`${p}letterhead.html`, letterheadHtml());
+  writeFileSync(`${p}letterhead.pdf`, await renderPdf(letterheadHtml(), { widthMm: 210, heightMm: 297 }));
+}
+
+export const steps = [logos, icons, social, business];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
