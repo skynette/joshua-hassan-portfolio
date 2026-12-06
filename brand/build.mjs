@@ -7,7 +7,8 @@ import { wordmarkSvg } from './src/wordmark.mjs';
 import { lockupSvg } from './src/lockup.mjs';
 import { favicon16Svg, favicon32Svg, AVATAR_SCALE, MASKABLE_SCALE } from './src/icons.mjs';
 import { icoFromPngs } from './src/ico.mjs';
-import { closeBrowser } from './src/render.mjs';
+import { closeBrowser, renderPng } from './src/render.mjs';
+import { SOCIAL } from './src/templates/social.mjs';
 
 const OUT = new URL('../public/brand/', import.meta.url).pathname;
 const dir = (d) => (mkdirSync(OUT + d, { recursive: true }), OUT + d + '/');
@@ -70,7 +71,14 @@ async function icons() {
   }, null, 2) + '\n');
 }
 
-export const steps = [logos, icons];
+async function social() {
+  const d = dir('social');
+  for (const [name, s] of Object.entries(SOCIAL)) {
+    writeFileSync(`${d}${name}.png`, await renderPng(s.html(), { width: s.width, height: s.height }));
+  }
+}
+
+export const steps = [logos, icons, social];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {

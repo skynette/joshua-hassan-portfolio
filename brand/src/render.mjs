@@ -54,6 +54,16 @@ export async function renderPdf(html, { widthMm, heightMm }) {
   return p.pdf({ width: `${widthMm}mm`, height: `${heightMm}mm`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
 }
 
+/** Bounding boxes of every element matching `selector`, after fonts load. */
+export async function measureRects(html, { width, height }, selector) {
+  const p = await load(html, width, height);
+  // $$eval is Playwright's query-and-map helper; it runs the fixed callback below, not a string.
+  return p.$$eval(selector, (els) => els.map((el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.x, y: r.y, w: r.width, h: r.height, text: (el.textContent || el.getAttribute('alt') || '').trim().slice(0, 40) };
+  }));
+}
+
 /** Full-page PNG at a fixed width (for the contact sheet). */
 export async function renderFullPage(html, { width }) {
   const p = await load(html, width, 800);
