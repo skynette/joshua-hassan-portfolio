@@ -11,6 +11,7 @@ import { closeBrowser, renderPng, renderPdf } from './src/render.mjs';
 import { signatureHtml } from './src/templates/signature.mjs';
 import { cardHtml, letterheadHtml, CARD } from './src/templates/print.mjs';
 import { SOCIAL } from './src/templates/social.mjs';
+import { markBlinkSvg, wordmarkTypeSvg } from './src/motion.mjs';
 
 const OUT = new URL('../public/brand/', import.meta.url).pathname;
 const dir = (d) => (mkdirSync(OUT + d, { recursive: true }), OUT + d + '/');
@@ -90,7 +91,14 @@ async function business() {
   writeFileSync(`${p}letterhead.pdf`, await renderPdf(letterheadHtml(), { widthMm: 210, heightMm: 297 }));
 }
 
-export const steps = [logos, icons, social, business];
+async function motion() {
+  const d = dir('motion');
+  writeFileSync(`${d}mark-blink.svg`, markBlinkSvg());
+  writeFileSync(`${d}wordmark-type.svg`, wordmarkTypeSvg({ ground: 'light' }));
+  writeFileSync(`${d}wordmark-type-dark.svg`, wordmarkTypeSvg({ ground: 'dark' }));
+}
+
+export const steps = [logos, icons, social, business, motion];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
