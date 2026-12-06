@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 
-const ROOT = new URL('../../', import.meta.url).pathname;
+const ROOT = new URL('../../../', import.meta.url).pathname;
 const DIST = `${ROOT}dist/`;
 const SITE = 'https://joshuasol.com';
 
@@ -114,5 +114,21 @@ test('sitemap lists every indexable page and nothing that is missing', () => {
   for (const f of pages.filter((p) => p !== '404.html')) {
     const canon = attr(link(head(f), 'canonical')[0], 'href');
     assert.ok(urls.includes(canon), `${canon} in sitemap`);
+  }
+});
+
+test('every guide download exists', () => {
+  assert.ok(existsSync(`${DIST}brand.html`), 'dist/brand.html built');
+  const h = readFileSync(`${DIST}brand.html`, 'utf8');
+  const refs = [...h.matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
+  const brand = refs.filter((r) => r.startsWith('/brand/'));
+  assert.ok(brand.length > 60, `links to the kit (${brand.length})`);
+  for (const r of brand) assert.ok(statSync(DIST + r.slice(1), { throwIfNoEntry: false })?.isFile(), `${r} exists`);
+  const relative = refs.filter((r) => /^(?!\/|https?:|mailto:|#|data:)/.test(r));
+  assert.deepEqual(relative, [], 'no relative links');
+  const downloads = [...h.matchAll(/<a [^>]*download[^>]*>/g)].map((m) => m[0].match(/href="([^"]*)"/)[1]);
+  const kit = (d) => readdirSync(`${DIST}brand/${d}`).map((f) => `/brand/${d}/${f}`);
+  for (const f of ['logo', 'icons', 'social', 'print', 'email', 'motion'].flatMap(kit)) {
+    assert.ok(downloads.includes(f), `${f} offered as a download`);
   }
 });

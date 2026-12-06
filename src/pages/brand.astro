@@ -1,0 +1,191 @@
+---
+// joshuasol.com/brand: the brand guide and every file in the kit.
+// Files come from public/brand/ (built by `npm run brand`); colours come from brand/src/tokens.mjs.
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/site.css';
+import '../styles/brand.css';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import Head from '../components/Head.astro';
+import { LINKS } from '../data/work';
+import { C } from '../../brand/src/tokens.mjs';
+
+const KIT = join(process.cwd(), 'public/brand');
+const files = (dir: string) => readdirSync(join(KIT, dir)).filter((f) => !f.startsWith('.')).sort();
+const size = (dir: string, f: string) => {
+  const b = statSync(join(KIT, dir, f)).size;
+  return b < 1024 ? `${b} B` : b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`;
+};
+const svg = (name: string) => readFileSync(join(KIT, 'logo', `${name}.svg`), 'utf8');
+const uri = (s: string) => `data:image/svg+xml;base64,${Buffer.from(s).toString('base64')}`;
+const year = new Date().getFullYear();
+
+// Logo downloads: one row per variant, with the SVG and the three PNG widths.
+const variants = files('logo').filter((f) => f.endsWith('.svg')).map((f) => f.replace('.svg', ''));
+const logoRows = variants.map((v) => ({
+  name: v,
+  links: [
+    { label: 'SVG', aria: `${v} SVG`, href: `/brand/logo/${v}.svg`, size: size('logo', `${v}.svg`) },
+    ...[512, 1024, 2048].map((w) => ({ label: String(w), aria: `${v} PNG ${w}px wide`, href: `/brand/logo/${v}-${w}.png`, size: size('logo', `${v}-${w}.png`) })),
+  ],
+}));
+const groups = [
+  { id: 'icons', title: 'Icons', note: 'Favicons, app icons and the web manifest.' },
+  { id: 'social', title: 'Social', note: 'Avatar, profile banners and link-preview cards.' },
+  { id: 'print', title: 'Print', note: 'Business card (85×55mm, 3mm bleed) and an A4 letterhead.' },
+  { id: 'email', title: 'Email', note: 'Paste signature.html into your mail client. The mark is served from this site.' },
+  { id: 'motion', title: 'Motion', note: 'Animated SVGs. Reduced-motion settings get the still version.' },
+].map((g) => ({ ...g, files: files(g.id).map((f) => ({ name: f, href: `/brand/${g.id}/${f}`, size: size(g.id, f) })) }));
+
+// Colour: from the tokens, so the guide can't drift from the exports.
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+const swatches = [
+  { name: 'Ink', hex: C.ink, use: 'The mark, text' },
+  { name: 'White', hex: C.white, use: 'Grounds, reversed text' },
+  { name: 'Lime', hex: C.lime, use: 'The cursor. Accent only, never text on white' },
+  { name: 'Cobalt', hex: C.cobalt, use: 'Buttons and links. Kept out of the logo' },
+  { name: 'Grey', hex: C.grey, use: 'The ~/ prefix on light grounds, labels' },
+  { name: 'Grey dark', hex: C.greyDark, use: 'The ~/ prefix on dark grounds' },
+  { name: 'Panel', hex: C.panel, use: 'Boards and panels' },
+  { name: 'Mustard', hex: C.mustard, use: 'Tender' },
+  { name: 'Pink', hex: C.pink, use: 'Trimfile' },
+  { name: 'Cyan', hex: C.cyan, use: 'Quiz Rally' },
+  { name: 'Orange', hex: C.orange, use: 'Layerbase' },
+];
+
+// Don'ts: each one is the real logo with the mistake applied.
+const cursorFill = (s: string, fill: string) => s.replace(/(data-part="cursor"[^>]*fill=")[^"]*/, `$1${fill}`);
+const donts = [
+  { label: 'Recolour the wordmark', src: uri(svg('wordmark-light').replace(/(data-part="name" fill=")[^"]*/, `$1${C.pink}`)) },
+  { label: 'Put a lime cursor on a light ground', src: uri(cursorFill(svg('wordmark-light'), C.lime)) },
+  { label: 'Stretch or squash it', src: '/brand/logo/wordmark-light.svg', cls: 'g-stretch' },
+  { label: 'Make the cursor cobalt', src: uri(svg('mark').replace(C.lime, C.cobalt)), mark: true },
+  { label: 'Type the cursor as an underscore', text: true },
+  { label: 'Crowd the clear space', src: '/brand/logo/mark.svg', mark: true, crowd: true },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<Head title="Brand · joshuasol" description="The joshuasol brand kit: logo, colours, type, voice and downloads." path="/brand" ogImage="/brand/social/og-brand.png" />
+</head>
+<body class="g">
+<a class="skip" href="#main">Skip to content</a>
+<header class="strip wrap g-strip">
+ <a class="g-brand" href="/"><img src="/brand/logo/mark.svg" alt="" width="24" height="24"><strong>Joshua Hassan</strong><span class="mono">/ Brand</span></a>
+ <nav aria-label="Sections"><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#downloads">Downloads</a></nav>
+</header>
+
+<main id="main">
+<section class="g-hero wrap" aria-labelledby="g-h">
+ <span class="mono">Brand guide</span>
+ <h1 id="g-h">~/joshuasol<span class="g-cur" aria-hidden="true"></span></h1>
+ <p>The logo, colours, type and voice behind joshuasol.com, and every file you need to use them. If you're writing about my work or putting my logo on something, start here.</p>
+ <div class="g-ctas"><a class="btn pri" href="#downloads">Get the files</a><a class="btn" href="mailto:joshua@joshuasol.com">Ask me something</a></div>
+</section>
+
+<section class="g-sec wrap" id="logo" aria-labelledby="logo-h">
+ <div class="g-lab"><span class="mono">01</span><h2 id="logo-h">Logo</h2><p>A prompt: the letter j with a cursor waiting after it. The mark works alone; the wordmark spells out the path. Use the lockup when there's room for both.</p></div>
+ <div class="g-tiles">
+  <figure class="g-t"><img src="/brand/logo/mark.svg" alt="The joshuasol mark" class="g-m"><figcaption>Mark</figcaption></figure>
+  <figure class="g-t"><img src="/brand/logo/wordmark-light.svg" alt="The joshuasol wordmark on white"><figcaption>Wordmark, light</figcaption></figure>
+  <figure class="g-t dk"><img src="/brand/logo/wordmark-dark.svg" alt="The joshuasol wordmark on ink"><figcaption>Wordmark, dark</figcaption></figure>
+  <figure class="g-t g-wide"><img src="/brand/logo/lockup-h-light.svg" alt="Horizontal lockup on white"><figcaption>Lockup, horizontal</figcaption></figure>
+  <figure class="g-t dk g-wide"><img src="/brand/logo/lockup-h-dark-byline.svg" alt="Horizontal lockup with byline on ink"><figcaption>Lockup with byline, dark</figcaption></figure>
+  <figure class="g-t"><img src="/brand/logo/lockup-s-light.svg" alt="Stacked lockup on white" class="g-s"><figcaption>Lockup, stacked</figcaption></figure>
+  <figure class="g-t"><img src="/brand/logo/mark-black.svg" alt="One-colour black mark" class="g-m"><figcaption>One colour, black</figcaption></figure>
+  <figure class="g-t dk"><img src="/brand/logo/mark-white.svg" alt="One-colour white mark" class="g-m"><figcaption>One colour, white</figcaption></figure>
+ </div>
+</section>
+
+<section class="g-sec wrap" id="space" aria-labelledby="space-h">
+ <div class="g-lab"><span class="mono">02</span><h2 id="space-h">Clear space and size</h2><p>Keep one j-dot width clear on every side. That's 9/64 of the mark's height. The lockup files already include it.</p></div>
+ <div class="g-row">
+  <figure class="g-clear"><div class="g-cbox"><img src="/brand/logo/mark.svg" alt="The mark with its clear space marked"><i class="g-x" aria-hidden="true">x</i></div><figcaption>x = the j-dot = 9/64 of the mark</figcaption></figure>
+  <figure class="g-min"><div><img src="/brand/logo/mark.svg" alt="The mark at 16 pixels" width="16" height="16"></div><figcaption>Mark: 16px minimum</figcaption></figure>
+  <figure class="g-min"><div><img src="/brand/logo/wordmark-light.svg" alt="The wordmark at 80 pixels wide" width="80"></div><figcaption>Wordmark: 80px wide minimum</figcaption></figure>
+ </div>
+</section>
+
+<section class="g-sec wrap" id="cursor" aria-labelledby="cursor-h">
+ <div class="g-lab"><span class="mono">03</span><h2 id="cursor-h">The cursor</h2><p>In the mark the cursor is always lime. In the wordmark it matches the ground: ink on light, lime on dark. On screen it can blink, in hard on/off steps every 1.1 seconds and never as a fade. In print and in favicons it stays still.</p></div>
+ <div class="g-tiles">
+  <figure class="g-t"><img src="/brand/logo/wordmark-light.svg" alt="Wordmark with an ink cursor on white"><figcaption>Light ground: ink cursor</figcaption></figure>
+  <figure class="g-t dk"><img src="/brand/logo/wordmark-dark.svg" alt="Wordmark with a lime cursor on ink"><figcaption>Dark ground: lime cursor</figcaption></figure>
+  <figure class="g-t"><img src="/brand/motion/mark-blink.svg" alt="The mark with a blinking cursor" class="g-m"><figcaption>Motion: mark-blink.svg</figcaption></figure>
+ </div>
+</section>
+
+<section class="g-sec wrap" id="donts" aria-labelledby="donts-h">
+ <div class="g-lab"><span class="mono">04</span><h2 id="donts-h">Don'ts</h2><p>Use the files as they are. If none of them fits, email me and I'll make one that does.</p></div>
+ <div class="g-tiles">
+  {donts.map((d) => (
+   <figure class="g-t g-no">
+    {d.text ? <span class="g-fake">~/joshuasol_</span>
+     : d.crowd ? <span class="g-crowd"><img src={d.src} alt="" class="g-m"><b>NEW</b></span>
+     : <img src={d.src} alt="" class:list={[d.mark && 'g-m', d.cls]}>}
+    <figcaption>Don't: {d.label.toLowerCase()}</figcaption>
+   </figure>
+  ))}
+ </div>
+</section>
+
+<section class="g-sec wrap" id="colour" aria-labelledby="colour-h">
+ <div class="g-lab"><span class="mono">05</span><h2 id="colour-h">Colour</h2><p>Ink and white do most of the work. Lime is only ever the cursor. Cobalt is for things you click. The four product colours belong to the products and show up in banners as supporting blocks.</p></div>
+ <ul class="g-sw">
+  {swatches.map((s) => (
+   <li><span class="g-chip" style={`background:${s.hex}`}></span><strong>{s.name}</strong><code>{s.hex}</code><code>RGB {rgb(s.hex)}</code><span>{s.use}</span></li>
+  ))}
+ </ul>
+</section>
+
+<section class="g-sec wrap" id="type" aria-labelledby="type-h">
+ <div class="g-lab"><span class="mono">06</span><h2 id="type-h">Type</h2><p>Geist for headlines and text, Geist Mono for the wordmark and labels. Both are free under the SIL Open Font License.</p></div>
+ <div class="g-type">
+  <div><span class="mono">Geist</span><p class="g-sans">Have an idea? Let's build it.</p><a href="https://vercel.com/font">vercel.com/font ↗</a></div>
+  <div><span class="mono">Geist Mono</span><p class="g-mono">~/joshuasol/tender_</p><a href="https://fontsource.org/fonts/geist-mono">fontsource.org ↗</a></div>
+ </div>
+</section>
+
+<section class="g-sec wrap" id="voice" aria-labelledby="voice-h">
+ <div class="g-lab"><span class="mono">07</span><h2 id="voice-h">Voice</h2><p>Write like you'd talk to a client across a table. Short sentences, plain verbs. Say what the thing does and who it's for. Skip the jargon and the hype.</p></div>
+ <div class="g-voice">
+  <div><span class="mono">Sounds like us</span><ul><li>Have an idea? Let's build it.</li><li>Get your PDF under the upload limit. Your file never leaves your device.</li><li>Tell me what you're building.</li></ul></div>
+  <div class="g-off"><span class="mono">Doesn't</span><ul><li>We deliver end-to-end digital solutions for forward-thinking brands.</li><li>Unlock the full potential of your business with our innovative platform.</li><li>Reach out to discuss synergies.</li></ul></div>
+ </div>
+</section>
+
+<section class="g-sec wrap" id="studio" aria-labelledby="studio-h">
+ <div class="g-lab"><span class="mono">08</span><h2 id="studio-h">Products</h2><p>When joshuasol grows into a studio, each product extends the path and its cursor takes the product's colour. joshuasol's own cursor stays lime. This is the rule for later, not a logo yet.</p></div>
+ <div class="g-paths">
+  <p><span class="g-pre">~/</span>joshuasol<span class="g-c" style={`background:${C.lime}`}></span></p>
+  <p><span class="g-pre">~/</span>joshuasol/tender<span class="g-c" style={`background:${C.mustard}`}></span></p>
+  <p><span class="g-pre">~/</span>joshuasol/trimfile<span class="g-c" style={`background:${C.pink}`}></span></p>
+ </div>
+</section>
+
+<section class="g-sec wrap" id="downloads" aria-labelledby="downloads-h">
+ <div class="g-lab"><span class="mono">09</span><h2 id="downloads-h">Downloads</h2><p>Use SVG wherever it works. PNGs come in three widths. Every file is generated from code, so they all match.</p></div>
+ <div class="g-dl">
+  <div class="g-grp">
+   <h3>Logo</h3><p>13 versions: mark, wordmark and lockups, light and dark, plus one-colour marks. Numbers are PNG widths in pixels.</p>
+   <ul>{logoRows.map((r) => <li><span>{r.name}</span><span class="g-fmt">{r.links.map((l) => <a href={l.href} download aria-label={l.aria} title={l.size}>{l.label}</a>)}</span></li>)}</ul>
+  </div>
+  {groups.map((g) => (
+   <div class="g-grp">
+    <h3>{g.title}</h3><p>{g.note}</p>
+    <ul>{g.files.map((f) => <li><a href={f.href} download>{f.name}</a><span class="g-size">{f.size}</span></li>)}</ul>
+   </div>
+  ))}
+ </div>
+</section>
+</main>
+
+<footer class="wrap">
+ <nav aria-label="Elsewhere"><a href={LINKS.github}>GitHub</a><a href={LINKS.linkedin}>LinkedIn</a><a href={LINKS.x}>X</a><a href={LINKS.devto}>dev.to</a><a href="/">joshuasol.com</a></nav>
+ <span class="mono" style="color:#BDBDBD">© {year} Joshua Hassan</span>
+ <a href="#main">Back to top ↑</a>
+</footer>
+</body>
+</html>
