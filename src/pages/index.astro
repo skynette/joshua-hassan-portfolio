@@ -3,6 +3,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/site.css';
 import { Image } from 'astro:assets';
+import Head from '../components/Head.astro';
 import tender from '../assets/shots/tender.png';
 import quiz from '../assets/shots/quiz-rally.png';
 import trimfile from '../assets/shots/trimfile.png';
@@ -56,37 +57,23 @@ const experience = [
   { co: 'Spire Edge Realty', role: 'Full-Stack Developer', where: 'LAGOS', when: 'AUG – DEC 2020' },
 ];
 
+const PERSON = `${SITE}/#person`;
+const LOGO = `${SITE}/brand/logo/mark-512.png`;
+const EMAIL = 'mailto:joshua@joshuasol.com';
+const sameAs = [GITHUB, LINKEDIN, X, DEVTO];
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Joshua Hassan',
-  url: SITE,
-  jobTitle: 'Software engineer',
-  sameAs: [GITHUB, LINKEDIN, X, DEVTO],
+  '@graph': [
+    { '@type': 'Person', '@id': PERSON, name: 'Joshua Hassan', url: SITE, jobTitle: 'Software engineer', image: LOGO, email: EMAIL, sameAs },
+    { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'joshuasol', url: SITE, logo: LOGO, email: EMAIL, founder: { '@id': PERSON }, sameAs },
+  ],
 };
 const shotSizes = '(max-width: 900px) 100vw, 60vw';
 ---
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content={description}>
-<link rel="canonical" href={`${SITE}/`}>
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style is:inline>@view-transition{navigation:auto}</style>
-<meta property="og:type" content="website">
-<meta property="og:url" content={`${SITE}/`}>
-<meta property="og:title" content={title}>
-<meta property="og:description" content={description}>
-<meta property="og:image" content={`${SITE}/og.png`}>
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@cut3josh">
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<Head title={title} description={description} path="/" jsonLd={jsonLd} />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

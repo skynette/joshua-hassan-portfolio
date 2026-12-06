@@ -1,0 +1,43 @@
+---
+// The one <head> for every page: title, description, canonical, icons, Open Graph, Twitter and JSON-LD.
+// Pages keep their own font and stylesheet imports; this only renders the head tags.
+const SITE = 'https://joshuasol.com';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // site path, e.g. "/" or "/work/tender"
+  ogImage?: string; // site path to a 1200×630 card
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: object | object[];
+}
+const { title, description, path, ogImage = '/brand/social/og-home.png', ogType = 'website', noindex = false, jsonLd } = Astro.props;
+const url = `${SITE}${path}`;
+// Escape "<" so a string inside the data can never close the script tag.
+const ld = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+{noindex && <meta name="robots" content="noindex">}
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+<link rel="manifest" href="/brand/icons/site.webmanifest">
+<!-- Opt in to page-to-page transitions here, in the head: Chrome skips the opt-in when it is only in a linked stylesheet. -->
+<style is:inline>@view-transition{navigation:auto}</style>
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content="joshuasol">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={`${SITE}${ogImage}`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cut3josh">
+{ld && <script type="application/ld+json" set:html={ld} />}

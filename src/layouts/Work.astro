@@ -4,38 +4,22 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/site.css';
 import '../styles/work.css';
-import { SITE, LINKS } from '../data/work';
+import Head from '../components/Head.astro';
+import { LINKS } from '../data/work';
 
 interface Props {
   title: string;
   description: string;
   path: string; // e.g. "/work" or "/work/tender"
+  jsonLd?: object;
 }
-const { title, description, path } = Astro.props;
-const url = `${SITE}${path}`;
+const { title, description, path, jsonLd } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content={description}>
-<link rel="canonical" href={url}>
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!-- Opt in to page-to-page transitions here, in the head: Chrome skips the opt-in when it is only in a linked stylesheet. -->
-<style is:inline>@view-transition{navigation:auto}</style>
-<meta property="og:type" content="website">
-<meta property="og:url" content={url}>
-<meta property="og:title" content={title}>
-<meta property="og:description" content={description}>
-<meta property="og:image" content={`${SITE}/work/og.png`}>
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@cut3josh">
+<Head title={title} description={description} path={path} ogImage="/brand/social/og-work.png" jsonLd={jsonLd} />
 </head>
 <body class="work">
 <a class="skip" href="#main">Skip to content</a>

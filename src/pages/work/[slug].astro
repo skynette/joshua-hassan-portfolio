@@ -9,9 +9,17 @@ export function getStaticPaths() {
 const { p, next } = Astro.props as { p: Project; next: Project };
 // Letters rise one by one; each word stays together so names wrap between words, not inside them.
 let n = 0;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.name,
+  description: p.line,
+  url: p.url,
+  creator: { '@id': 'https://joshuasol.com/#person' },
+};
 const words = p.name.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ })));
 ---
-<Work title={`${p.name} · Work · Joshua Hassan`} description={p.line} path={`/work/${p.slug}`}>
+<Work title={`${p.name} · Work · Joshua Hassan`} description={p.line} path={`/work/${p.slug}`} jsonLd={jsonLd}>
 <div class="d-page" style={`--c:${p.color};--bi:${p.ink ?? 'var(--ink)'}`}>
  <section class="d-hero wrap" aria-labelledby="d-name">
   <a class="mono d-back" href={`/work#p-${p.slug}`}>← All work</a>
