@@ -128,7 +128,9 @@ test('every guide download exists', () => {
   assert.deepEqual(relative, [], 'no relative links');
   const downloads = [...h.matchAll(/<a [^>]*download[^>]*>/g)].map((m) => m[0].match(/href="([^"]*)"/)[1]);
   const kit = (d) => readdirSync(`${DIST}brand/${d}`).map((f) => `/brand/${d}/${f}`);
-  for (const f of ['logo', 'icons', 'social', 'print', 'email', 'motion'].flatMap(kit)) {
+  assert.ok(!/\/brand\/(print|email)\//.test(h), 'no stationery on the guide');
+  assert.match(h, /suggest I endorse you/, 'usage note');
+  for (const f of ['logo', 'icons', 'social', 'motion'].flatMap(kit)) {
     assert.ok(downloads.includes(f), `${f} offered as a download`);
   }
 });

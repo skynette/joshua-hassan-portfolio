@@ -15,7 +15,9 @@ import { markBlinkSvg, wordmarkTypeSvg } from './src/motion.mjs';
 import { contactSheet } from './contact-sheet.mjs';
 
 const OUT = new URL('../public/brand/', import.meta.url).pathname;
-const dir = (d) => (mkdirSync(OUT + d, { recursive: true }), OUT + d + '/');
+// Stationery (letterhead, business card, signature) is for Joshua only, so it stays out of public/.
+const PRIVATE = new URL('./private/', import.meta.url).pathname;
+const dir = (d, root = OUT) => (mkdirSync(root + d, { recursive: true }), root + d + '/');
 
 /** Rasterise an SVG string to a PNG `width` px wide (height follows the viewBox). */
 export async function svgToPng(svg, width) {
@@ -83,10 +85,9 @@ async function social() {
 }
 
 async function business() {
-  const e = dir('email');
-  writeFileSync(`${e}signature.html`, signatureHtml());
-  writeFileSync(`${e}mark-96.png`, await svgToPng(markSvg(), 96));
-  const p = dir('print');
+  writeFileSync(`${dir('email')}mark-96.png`, await svgToPng(markSvg(), 96)); // the signature loads it from the site
+  writeFileSync(`${dir('email', PRIVATE)}signature.html`, signatureHtml());
+  const p = dir('print', PRIVATE);
   writeFileSync(`${p}business-card.pdf`, await renderPdf(cardHtml(), CARD));
   writeFileSync(`${p}letterhead.html`, letterheadHtml());
   writeFileSync(`${p}letterhead.pdf`, await renderPdf(letterheadHtml(), { widthMm: 210, heightMm: 297 }));

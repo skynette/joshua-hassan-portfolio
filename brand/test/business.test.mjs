@@ -1,11 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { signatureHtml } from '../src/templates/signature.mjs';
 import { cardFrontHtml, cardBackHtml, letterheadHtml } from '../src/templates/print.mjs';
 import { SOCIAL } from '../src/templates/social.mjs';
 
-const root = new URL('../../public/brand/', import.meta.url).pathname;
+const root = new URL('../private/', import.meta.url).pathname; // stationery: for Joshua, not the public site
+const pub = new URL('../../public/brand/', import.meta.url).pathname;
+
+test('stationery stays off the public site', () => {
+  assert.ok(!existsSync(`${pub}print`), 'public/brand/print exists');
+  assert.deepEqual(readdirSync(`${pub}email`), ['mark-96.png'], 'only the signature image is public');
+});
 
 test('signature is email-client safe', () => {
   const s = signatureHtml();
@@ -26,9 +32,10 @@ test('card pdf has bleed size and two pages', () => {
 });
 
 test('letterhead and email files exist', () => {
-  for (const f of ['print/letterhead.pdf', 'print/letterhead.html', 'email/signature.html', 'email/mark-96.png']) {
+  for (const f of ['print/letterhead.pdf', 'print/letterhead.html', 'email/signature.html']) {
     assert.ok(existsSync(root + f), f);
   }
+  assert.ok(existsSync(`${pub}email/mark-96.png`), 'signature image is hosted');
   const pdf = readFileSync(`${root}print/letterhead.pdf`).toString('latin1');
   const [, w, h] = pdf.match(/MediaBox \[0 0 (\d+\.?\d*) (\d+\.?\d*)\]/).map(Number);
   assert.ok(Math.abs(w - 595.28) < 1.5 && Math.abs(h - 841.89) < 1.5, `A4: ${w}x${h}`);

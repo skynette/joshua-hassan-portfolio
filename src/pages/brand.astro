@@ -33,8 +33,6 @@ const logoRows = variants.map((v) => ({
 const groups = [
   { id: 'icons', title: 'Icons', note: 'Favicons, app icons and the web manifest.' },
   { id: 'social', title: 'Social', note: 'Avatar, profile banners and link-preview cards.' },
-  { id: 'print', title: 'Print', note: 'Business card (85×55mm, 3mm bleed) and an A4 letterhead.' },
-  { id: 'email', title: 'Email', note: 'Paste signature.html into your mail client. The mark is served from this site.' },
   { id: 'motion', title: 'Motion', note: 'Animated SVGs. Reduced-motion settings get the still version.' },
 ].map((g) => ({ ...g, files: files(g.id).map((f) => ({ name: f, href: `/brand/${g.id}/${f}`, size: size(g.id, f) })) }));
 
@@ -166,7 +164,7 @@ const donts = [
 </section>
 
 <section class="g-sec wrap" id="downloads" aria-labelledby="downloads-h">
- <div class="g-lab"><span class="mono">09</span><h2 id="downloads-h">Downloads</h2><p>Use SVG wherever it works. PNGs come in three widths. Every file is generated from code, so they all match.</p></div>
+ <div class="g-lab"><span class="mono">09</span><h2 id="downloads-h">Downloads</h2><p>Use SVG wherever it works. PNGs come in three widths. Every file is generated from code, so they all match.</p><p class="g-note">Use these to refer to me or my work. Don't use them to suggest I endorse you, or as part of your own brand.</p></div>
  <div class="g-dl">
   <div class="g-grp">
    <h3>Logo</h3><p>13 versions: mark, wordmark and lockups, light and dark, plus one-colour marks. Numbers are PNG widths in pixels.</p>
