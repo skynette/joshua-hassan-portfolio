@@ -50,7 +50,23 @@ const words = p.name.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ })))
  {p.film && (
   <section class="d-film wrap" aria-labelledby="d-film-h">
    <div class="d-al"><span class="mono">Launch film</span><h2 id="d-film-h" class="split-h">{p.film.title}</h2><p class="d-fn">{p.film.note}</p></div>
-   <div class="d-fv"><video src={p.film.src} poster={p.film.poster} width={p.film.w} height={p.film.h} controls muted loop playsinline preload="metadata" data-film aria-label={`${p.name} launch film`}></video></div>
+   <div class="d-fv">
+    <div class="cw fp" data-fp style={`--ar:${p.film.w}/${p.film.h}`}>
+     <div class="cw-bar"><span>{p.slug}-launch-film.mp4</span><span data-fp-time>0:00</span></div>
+     <div class="fp-stage" data-fp-stage>
+      <video src={p.film.src} poster={p.film.poster} width={p.film.w} height={p.film.h} controls muted loop playsinline preload="metadata" data-film aria-label={`${p.name} launch film`}></video>
+      <button class="fp-big" type="button" data-fp-big tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+      <button class="fp-snd chip" type="button" data-fp-snd><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Play with sound</button>
+     </div>
+     <div class="fp-ctl mono" hidden data-fp-ctl>
+      <button class="fp-b" type="button" data-fp-play aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg></button>
+      <input class="fp-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" data-fp-seek>
+      <span class="fp-t" data-fp-clock>0:00 / 0:00</span>
+      <button class="fp-b fp-mute" type="button" data-fp-mute aria-label="Turn sound on" aria-pressed="false"><svg class="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9l6 6M21.5 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="fp-b" type="button" data-fp-full aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+     </div>
+    </div>
+   </div>
   </section>
  )}
 

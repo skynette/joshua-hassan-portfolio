@@ -275,12 +275,56 @@ frame();
 
 export {};
 
-// ---- launch films: play muted while on screen, pause when scrolled away. Reduced motion: never autoplay.
-const films = $$<HTMLVideoElement>('video[data-film]');
-if (films.length && !reduce && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-  }), { threshold: 0.5 });
-  films.forEach((v) => io.observe(v));
-}
+// ---- launch films: a custom player. Without JS the native controls stay. It plays muted while on screen
+// (never with reduced motion) until someone turns the sound on or presses play; after that it only pauses
+// when scrolled away.
+const fmtT = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+$$('[data-fp]').forEach((fp) => {
+  const v = $<HTMLVideoElement>('video', fp)!;
+  const seek = $<HTMLInputElement>('[data-fp-seek]', fp)!;
+  const clock = $('[data-fp-clock]', fp)!, label = $('[data-fp-time]', fp)!;
+  const playB = $('[data-fp-play]', fp)!, muteB = $('[data-fp-mute]', fp)!;
+  v.controls = false;
+  $('[data-fp-ctl]', fp)!.hidden = false;
+  let engaged = false, scrubbing = false;
+  const sync = () => {
+    fp.classList.toggle('playing', !v.paused); fp.classList.toggle('paused', v.paused && engaged);
+    fp.classList.toggle('muted', v.muted);
+    playB.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+    muteB.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); muteB.setAttribute('aria-pressed', String(!v.muted));
+  };
+  const tick = () => {
+    const d = v.duration || 0, p = d ? v.currentTime / d : 0;
+    if (!scrubbing) seek.value = String(Math.round(p * 1000));
+    seek.style.setProperty('--p', `${p * 100}%`);
+    clock.textContent = `${fmtT(v.currentTime)} / ${fmtT(d)}`; label.textContent = fmtT(d);
+  };
+  const toggle = () => { engaged = true; if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  const withSound = () => { engaged = true; fp.classList.add('heard'); v.muted = false; v.currentTime = 0; v.play().catch(() => {}); };
+  ['play', 'pause', 'volumechange'].forEach((e) => v.addEventListener(e, sync));
+  ['timeupdate', 'loadedmetadata', 'durationchange'].forEach((e) => v.addEventListener(e, tick));
+  $('[data-fp-stage]', fp)!.addEventListener('click', (e) => { if (!(e.target as Element).closest('.fp-snd')) toggle(); });
+  $('[data-fp-snd]', fp)!.addEventListener('click', withSound);
+  playB.addEventListener('click', toggle);
+  muteB.addEventListener('click', () => { if (v.muted && !fp.classList.contains('heard')) return withSound(); engaged = true; v.muted = !v.muted; fp.classList.add('heard'); });
+  seek.addEventListener('input', () => { scrubbing = true; const d = v.duration || 0; v.currentTime = (Number(seek.value) / 1000) * d; seek.style.setProperty('--p', `${Number(seek.value) / 10}%`); });
+  seek.addEventListener('change', () => { scrubbing = false; });
+  $('[data-fp-full]', fp)!.addEventListener('click', () => {
+    const stage = $('[data-fp-stage]', fp)! as HTMLElement & { webkitRequestFullscreen?: () => void };
+    const iv = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => iv.webkitEnterFullscreen?.());
+    else iv.webkitEnterFullscreen?.(); // iPhone Safari only lets the video itself go full screen
+  });
+  fp.addEventListener('keydown', (e) => {
+    if ((e.target as Element).matches('input')) return;
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+    else if (e.key === 'm') muteB.click();
+  });
+  if (!reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!engaged) v.play().catch(() => {}); } else v.pause();
+    }, { threshold: 0.5 }).observe(v);
+  } else { engaged = true; }
+  sync(); tick();
+});
