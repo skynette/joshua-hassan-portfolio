@@ -4,6 +4,8 @@
 // - /studio/* (an early name for the project pages) redirects to /work/*.
 // - Everything else is served from the static Astro build in dist/.
 
+import { FILM_RE, serveRange } from './range';
+
 type WorkerEnv = Env & { CONTACT_TO?: string };
 
 const APEX = 'joshuasol.com';
@@ -120,6 +122,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === '/api/contact') return handleContact(request, env, url);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return FILM_RE.test(url.pathname) ? serveRange(request, res) : res;
   },
 } satisfies ExportedHandler<WorkerEnv>;

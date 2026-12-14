@@ -274,3 +274,13 @@ if (!reduce) {
 frame();
 
 export {};
+
+// ---- launch films: play muted while on screen, pause when scrolled away. Reduced motion: never autoplay.
+const films = $$<HTMLVideoElement>('video[data-film]');
+if (films.length && !reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.5 });
+  films.forEach((v) => io.observe(v));
+}

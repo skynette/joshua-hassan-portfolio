@@ -22,11 +22,37 @@ export type Project = {
   second?: ImageMetadata;
   mobile: ImageMetadata;
   full: ImageMetadata;
+  film?: Film; // a launch film, shown under "About the project" (files in public/work/)
 };
+
+export type Film = { src: string; poster: string; w: number; h: number; title: string; note: string };
 
 type Draft = Omit<Project, 'host' | 'img' | 'second' | 'mobile' | 'full'>;
 
 const drafts: Draft[] = [
+  {
+    slug: '404', name: '404', url: 'https://404.joshuasol.com', color: 'var(--cob)', ink: '#fff',
+    line: 'An encrypted chat for two that deletes itself. Set the timers once, share one link.',
+    tag: 'END-TO-END ENCRYPTED', stack: 'Preact, Hono, Cloudflare Workers, Durable Objects, D1 and WebCrypto',
+    headline: 'A conversation with an expiry date.',
+    about: [
+      ['The problem', "Most chat apps keep everything forever, on your phone and on someone else's server. Some conversations should end when they're done, for both people, with nothing left to recover."],
+      ['What it does', "You set two timers when you start a chat: how long the chat lasts, and how long each message stays once it's sent. You share one link with one other person, and both phones show a six-digit code you compare to check nobody is in the middle. When a timer runs out, or either of you ends the chat, it's gone for both of you."],
+      ['What I did', 'Designed and built it end to end, encryption included. Keys are made on each phone with X25519, HKDF and AES-GCM through WebCrypto, so the server only ever relays and stores ciphertext. It installs as an app, and its notifications say a message arrived without saying who sent it or what it says. I also made the launch film below, in code.'],
+    ],
+    film: { src: '/work/404-film.mp4', poster: '/work/404-film.jpg', w: 1080, h: 1350, title: 'The launch film.', note: 'Every screen in it is drawn from the real app. Made in code with three.js, cut to an original track.' },
+  },
+  {
+    slug: 'glass-trips', name: 'Glass Trips', url: 'https://glass-trips.joshuasol.com', color: 'var(--cyan)',
+    line: 'Find and book a stay anywhere, through glass that bends the photo behind it.',
+    tag: 'TRAVEL BOOKING', stack: 'Next.js on vinext, Cloudflare Workers, D1, LiteAPI and WebGL2',
+    headline: 'Booking a stay should feel like the trip.',
+    about: [
+      ['The problem', 'Most booking sites look like a spreadsheet of hotels. Choosing where to stay should feel more like choosing where you want to wake up.'],
+      ['What it does', "Search any city, compare stays with live rates and photos, and book. You can also describe the trip you want and let the AI search for you. Every booking gets its own page where you can look it up or cancel it. Payments are in test mode for now, so bookings aren't real yet."],
+      ['What I did', 'Designed and built it. The controls are real refracting glass drawn in WebGL2 over the photos. Bookings run through LiteAPI, with the records, confirmation emails and rate limits on Cloudflare.'],
+    ],
+  },
   {
     slug: 'cube', name: 'joshuasol cube', url: 'https://cube.joshuasol.com', color: 'var(--org)',
     line: 'A one-page speedcube store. Scroll, and the 3×3 takes itself apart and solves itself.',

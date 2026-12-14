@@ -47,6 +47,13 @@ const words = p.name.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ })))
   </div>
  </section>
 
+ {p.film && (
+  <section class="d-film wrap" aria-labelledby="d-film-h">
+   <div class="d-al"><span class="mono">Launch film</span><h2 id="d-film-h" class="split-h">{p.film.title}</h2><p class="d-fn">{p.film.note}</p></div>
+   <div class="d-fv"><video src={p.film.src} poster={p.film.poster} width={p.film.w} height={p.film.h} controls muted loop playsinline preload="metadata" data-film aria-label={`${p.name} launch film`}></video></div>
+  </section>
+ )}
+
  <section class="d-gal wrap" aria-label="More screenshots">
   <span class="mono">More of it</span>
   <div class={p.second ? 'd-gg' : 'd-gg one'}>
